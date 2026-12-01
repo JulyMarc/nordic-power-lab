@@ -183,8 +183,14 @@ the inputs, not in the non-linear model.*
 ## External factors (screen, no effect)
 - Pre-registered factors tested as additions to V3's spike probability (|gap| > 100 EUR/MWh): weather-model
   disagreement, wind-forecast ramps, storms, neighbours' imbalance, lightning, holidays and DST, geomagnetic
-  storms (Kp) and World Cup matches. None improved the forecast in either area. (Two further factors use data
-  whose publication terms are still being confirmed and are not reported.)
+  storms (Kp) and World Cup matches. None improved the forecast in either area.
+- **Outage messages (REMIT UMM, Nord Pool).** Two further pre-registered factors from the same screen: the number
+  of unplanned-unavailability messages for the Danish areas in the 6 hours before the quarter, and a self-exciting
+  (Hawkes) intensity of those messages fitted on training data only. Neither helped: the change in the spike
+  forecast was −0.02% [−0.45, 0.52] and +0.15% [−0.46, 0.80] in DK1, −0.02% [−0.15, 0.10] and −0.33%
+  [−0.82, −0.08] in DK2 (the last one slightly worse). Outage news either reaches the price through the activation
+  data the model already sees, or arrives too rarely in these months to matter. *Reported after Nord Pool confirmed
+  that aggregated results may be published (Dec 2026); no message text is reproduced. Source: Nord Pool REMIT UMM.*
 
 ## Independent audit (15 Nov 2026)
 - A second model (Claude Fable 5.2, high reasoning) re-checked the whole study from the data with its own code.
@@ -192,4 +198,4 @@ the inputs, not in the non-linear model.*
 - Changed here as a result: the stronger rule comparison, the price-lag figures, the history-vintage
   statement, the "ceiling" reading, the seed caveat, and the withdrawn money section.
 
-*Data: Energi Data Service (Energinet), CC BY 4.0; ENTSO-E Transparency Platform. Code available on request.*
+*Data: Energi Data Service (Energinet), CC BY 4.0; ENTSO-E Transparency Platform; Nord Pool REMIT UMM (aggregated only). Code available on request.*
