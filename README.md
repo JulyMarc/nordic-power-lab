@@ -1,33 +1,48 @@
 # Nordic Power Lab
 
-Forecasting and analysis of the Danish power market (DK1/DK2) from open data, built to be checked: every
-input is stored with the time it became known, models run live against simple rules, and every claim is
-written down before its test. Failed claims stay in the record.
+Live 24/7 data platform, probabilistic 15-minute imbalance forecasting, and evaluated LLM tooling for the Danish power market (DK1/DK2) built from open data. Every feed is stored with fetch timestamps (as-of vintages), live models run against strong rules in a sealed append-only ledger, and every failure stays in the record.
 
-## Write-ups
-| Topic | Question | Answer in one line |
+**Live dashboard:** **[Status Page](https://julymarc.github.io/nordic-power-lab/status/)** *(updated every 30 min — live DK1/DK2 forecasts, feed freshness, issuance/scoring counts, zero JS)*
+
+## Core Artifacts
+
+| Artifact | Problem | Key Result |
 |---|---|---|
-| [Imbalance-price nowcast](nowcast.md) | Can public data forecast the imbalance − day-ahead gap 30 min to 3 h ahead? | A linear model failed. A boosted model beats simple rules by 0.5–4.9% in the backtest (1.4–3.5% against stronger rules, per an independent audit); the live test decides. Money value: withdrawn and being redone. |
-| [15-minute day-ahead](mtu15.md) | What changed in Danish interconnector flows when day-ahead moved to 15-minute products? | In two stages (March and October 2025): flow changes around the full hour fell by 10.5 pp (DK1) and 7.6 pp (DK2) from 2025 to 2026; day-ahead schedules on SDAC borders turned quarter-hourly, the GB cable did not. |
+| **[Imbalance-price nowcast](nowcast.md)** | Forecast the `imbalance − day-ahead` distribution 30 min to 3 h ahead in DK1/DK2 | Boosted hurdle model beats simple rules by **0.6–4.9% CRPS** in backtest (**0.2–1.9%** vs linear quantile regression on the same inputs); live mFRR activations reveal running-quarter direction 30–45 min early. Economic value (wind close-out): **v1 withdrawn after accounting audit; corrected pre-registered v2 running live since 16 Nov** (first look 18 Dec). |
+| **[15-minute day-ahead shift](mtu15.md)** | Measure how Danish physical interconnector flows changed as markets moved to 15-min MTU (Mar & Oct 2025) | Hour-boundary flow share fell **−10.5 pp** (DK1) and **−7.6 pp** (DK2); ENTSO-E day-ahead schedules turned quarter-hourly across all SDAC borders while Viking Link (GB, outside SDAC) stayed hourly (`H ≈ 0.99`). |
+| **[REMIT UMM Parser & Verified Brief](ai-umm-brief.md)** | Extract outage causes/MW from multilingual REMIT UMMs and generate hallucination-checked daily trader briefs | Hybrid rules + LLM parser cuts LLM calls by **48%** while recovering TSO/grid constraints (**0.93** LLM recall vs **0.00** structured flags / **0.47** rules, 150-msg gold set). Daily SQL-grounded morning brief runs **24/24 days** with deterministic `[F1..F19]` numeric verification & mutation testing (~$0.08/day). |
 
-## Live
-- **[Status page](https://julymarc.github.io/nordic-power-lab/status/)** (updated every 30 minutes) shows the newest forecasts, how many have been issued and scored, and data
-  freshness.
-- **Model-vs-rule scores are sealed** until pre-registered dates (16 Dec 2026, 18 Dec 2026, 18 Feb 2027).
+![V3 CRPS skill against three yardsticks](fig/hero_yardsticks.png)
 
-## How it runs
-- **Ingestion.** Energi Data Service is polled every 10 minutes and ENTSO-E hourly, into DuckDB. Every row keeps
-  its fetch time ("vintage"), so a backtest can ask "what was known at 14:02?".
-- **Live forecasts.** Issued every 15 minutes, refit daily, scored daily against the published price in an
-  append-only ledger.
-- **Operations.** Data-quality checks alert on change; daily snapshots; weekly off-site backups; CI with
-  tests on every push.
-- **Methods.** Pre-registration, a trial log, deviation records, day-block bootstrap intervals with
-  multiple-testing correction, and publication lags that are measured, not assumed.
+*Backtest CRPS skill of the live imbalance model (`V3`) against three progressively stronger benchmarks per area and horizon (98.3% intervals; live model-vs-rule scores remain sealed until the checkpoints below).*
+
+## Role-Based Entry Points
+
+- **Data / Platform Engineering:** Two-timestamp DuckDB + Parquet vintage store (Energinet every 10 min, ENTSO-E hourly), strict as-of queries, HTTP 429 pacing, automated freshness/completeness alerting, daily snapshots + weekly off-site backups, zero-JS SVG status page. Start with **[INCIDENTS.md](INCIDENTS.md)** (5 weeks of real unattended-production incidents) and **[KNOWN_LIMITS.md](KNOWN_LIMITS.md)**.
+- **Quant / Power Forecasting:** 15-min probabilistic imbalance nowcast (regime classifier + heteroscedastic magnitude + tail quantiles), as-of feature parity, strong trailing and linear benchmarks, sealed append-only scoring ledger, and live mFRR activation timing. Start with **[nowcast.md](nowcast.md)**, **[mtu15.md](mtu15.md)**, and **[KNOWN_LIMITS.md](KNOWN_LIMITS.md)**.
+- **AI Engineering / Tooling:** Hybrid LLM + rules extraction on Nord Pool REMIT UMMs with paired bootstrap evaluation (`S / R / L / H`, macro-F1 / grid recall / cost / latency trade-offs) plus a production daily morning brief with deterministic numeric citation checking, retry/template fallback, and automated mutation testing. Start with **[ai-umm-brief.md](ai-umm-brief.md)** and **[INCIDENTS.md](INCIDENTS.md)**.
+
+## Live Pipeline & Sealed Checkpoints
+
+- **Cadence:** Energinet polled every 10 min; ENTSO-E hourly; forecasts issued every 15 min across DK1/DK2 (`30 min`, `1 h`, `3 h`); models refit and scored daily into an append-only ledger; verified morning brief generated daily; status page published every 30 min.
+- **Sealed evaluation dates** (no tuning on live scores before unsealing):
+  - **16 Dec 2026** — Round 1 (`M1` direction skill, ≥ 28 days live)
+  - **18 Dec 2026** — Round 2/3 descriptive 28-day checkpoint (`V3`, `V3E`, `F6L` vs rules & linear benchmark `C3`, plus wind close-out value v2.1)
+  - **27 Dec 2026** — Running-quarter mFRR read forward test (28-day window)
+  - **18 Feb 2027** — Primary 90-day live decision (`V3`, `V3E`, `F6L`, value v2.1)
 
 ## Code
-The code lives in a private repository and is available on request.
 
-## Data
-Energi Data Service (Energinet), CC BY 4.0. ENTSO-E Transparency Platform. No data is taken from Nord Pool's
-website.
+This repository contains a clean, self-contained slice of the code (`src/`, `tests/`): the data platform (`datasets`, `eds`, `entsoe`, `store`, `checks`, `cli`), the live forecasting pipeline (`nowcast`, `nowcast_model`, `nowcast_features`, `nowcast_hurdle`, `nowcast_v3`, plus the shadow-model modules it imports from `studies/`), the status page (`status_page_v2`), the AI modules (`umm`, `umm_parse`, `brief`), 105 unit tests, a Dockerfile and the CI workflow. Not included: one-off research scripts and sealed scorers, operational scripts and configuration, the data store, the UMM labelling guide and gold set, and any raw REMIT UMM text.
+
+```
+pip install -e ".[dev,model,figures]"
+ruff check src tests && ruff format --check src tests && pytest -q
+docker build -t nordic-power-lab . && docker run --rm nordic-power-lab --help
+```
+
+## Data & Attribution
+
+- **Source:** Energinet (Energi Data Service), CC BY 4.0.
+- **ENTSO-E Transparency Platform.**
+- **Source:** Nord Pool REMIT UMM *(aggregated metrics and derived research outputs only; no raw messages redistributed; Nord Pool's website is never scraped)*.

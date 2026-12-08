@@ -1,13 +1,13 @@
 # What changed in Danish interconnector flows as markets went to 15 minutes (March and October 2025)
 
-Descriptive study. Data: Energi Data Service (Energinet, CC BY 4.0) and ENTSO-E Transparency Platform.
+Descriptive study. Source: Energinet (Energi Data Service, CC BY 4.0) and ENTSO-E Transparency Platform.
 The analysis plan was committed before any outcome statistic was computed; every look and every departure
 from the plan is logged.
 
 ## Result in one paragraph
 
 In DK1 and DK2, the share of 5-minute interconnector flow change that happens within ±10 minutes of the full hour fell
-by **10.5 pp** (54.2% → 43.8%, 90% CI −12.4 to −8.7, 28-day block bootstrap) and **7.6 pp** (42.4% → 34.8%, CI −8.5 to −6.7)
+by **10.5 pp** (54.3% → 43.8%, 90% CI −12.4 to −8.7, 28-day block bootstrap) and **7.6 pp** (42.4% → 34.8%, CI −8.5 to −6.7)
 between May–Sep 2025 and May–Sep 2026, with a step dated 30 Sep/1 Oct 2025 by a changepoint search without
 candidate dates (−9.1 / −6.4 pp over 28 days), when the European day-ahead market (SDAC) moved to 15-minute
 products. DK2 also fell 3 pp at the same calendar date in 2024, so not all of the step is the switch. The size of changes at the hour stayed about the same; changes elsewhere in the hour grew
@@ -26,17 +26,17 @@ shortened from 20–30 to 10 minutes, and the measure depends on the ramp length
 
 ![Timeline of the hour-boundary share with dated market events](fig/hero_timeline.png)
 
-*The hour-boundary share H per day (7-day mean), May 2024 – Sep 2026, with the dated market events; open markers are dated from the data only.*
+*The hour-boundary share H per day (7-day mean), May 2024 – Sep 2026, with the dated market events; open markers are dated from the data only. The brief mid-May 2026 dip in DK1 reflects an outage on Viking Link (GB, outside SDAC, H ≈ 0.99; see Per cable below).*
 
 ![Flow change by minute of the hour, 2024–2026](fig/hero_inside_hour.png)
 
-*Inside the hour: the steps at the full hour stayed about the same size, the steps at :15, :30 and :45 grew (descriptive).*
+*Inside the hour: the steps at the full hour stayed about the same size, while quarter-hour ramp slots (:15/:20, :30/:35, :45/:50) grew by +56% in DK1 and +33% in DK2 (the +52% / +31% figures in the text pool all off-boundary 5-minute steps, including the flat :25 and :40 slots). Descriptive.*
 
 ## Why this question
 
 Since 2025-10-01 SDAC trades day-ahead in 15-minute products. Nordic HVDC rules require each schedule change to
 ramp within ±5 minutes of an MTU shift ([Nordic LFC ramping methodology, 2024][r3];
-[DE-LU-DK determination, 2024][r4]), so hourly schedules put most interconnector movement around the full hour. Quarter-hourly
+[DE-LU-DK determination, 2025][r4]), so hourly schedules put most interconnector movement around the full hour. Quarter-hourly
 schedules should spread it. The direction is expected; the questions are its size in Danish physical flows, its
 timing, and what else moved.
 
@@ -51,18 +51,20 @@ numbers ([SvK, Dec 2025][r2]). We found no per-cable flow analysis for Denmark.
 - **Step** = |X(t) − X(t−5 min)| summed over the area's interconnectors.
 - **H** per delivery day = share of the day's total step size in steps ending at :55, :00, :05, :10
   (covering ±10 minutes around the hour). No hour pattern gives H = 1/3.
-- **Windows**: W25 = 2025-05-01..09-30, W26 = 2026-05-01..09-30, Copenhagen delivery days (151 complete days each).
+- **Windows**: W25 = 2025-05-01..09-30, W26 = 2026-05-01..09-30, Copenhagen delivery days (151 complete days of 153; boundary/incomplete days excluded).
   The same season in both years; both windows already had 15-min imbalance settlement and 15-min intraday trading
   (since 2025-03-19). The day-ahead switch is the largest known change between them; Nordic aFRR procurement
   also changed on 2025-10-01.
-- **Contrast**: mean H(W26) − mean H(W25), bootstrap over days, 2000 draws, 90% CI; a 28-day block version
-  (which respects day-to-day correlation) is reported in the results. Pre-computed minimum detectable
+- **Contrast**: mean H(W26) − mean H(W25), bootstrap over days, 2000 draws, 90% CI. A 28-day block bootstrap
+  (which respects day-to-day correlation) is used for the primary H contrasts (Q2, per-cable); secondary checks
+  (Q3, wind split, T10–T11) use iid-day CIs. Pre-computed minimum detectable
   effect: 0.9 / 0.7 pp.
 - **Controls**: wind (onshore + offshore) is the pre-registered negative control: it has no schedule, so a change there
   signals a measurement change. Thermal production is secondary. In hindsight wind is not a control: its own
   within-hour pattern follows the market time unit (excess of hour-boundary over other quarter-boundary steps
   0.2–0.7 in every May–Sep month of 2024 and 2025, 0.0–0.12 in every May–Sep month of 2026).
-- **Snapshot**: all results come from one frozen database snapshot (9 Nov 2026) with a recorded SHA-256.
+- **Snapshot**: primary results (T1–T5) come from one frozen database snapshot (9 Nov 2026, SHA-256 recorded); later
+  follow-ups (T6–T13) use subsequent database copies.
 
 ## Results
 
@@ -70,8 +72,8 @@ numbers ([SvK, Dec 2025][r2]). We found no per-cable flow analysis for Denmark.
 
 **Q2, primary.** Both areas fall, with a step between September and October 2025 (DK1 0.54 → 0.45, DK2 0.43 → 0.36).
 Robustness: about the same with medians, without the top 1% of days, with week blocks, without any single cable, or
-without 7 days of frozen telemetry (−10.6 / −7.7 pp). Shifting the window ±5 minutes keeps the sign but shrinks
-the change to −8.4…−8.9 (DK1) and −5.7…−6.8 pp (DK2). Thermal production (secondary) fell −2.7 / −3.2 pp.
+without 6 days of frozen telemetry (2 in W25, 4 in W26; −10.6 / −7.7 pp). Shifting the window ±5 minutes keeps the sign but shrinks
+the change to −8.4…−8.9 (DK1) and −5.7…−6.8 pp (DK2). Thermal production (secondary) fell −2.7 / −3.2 pp, with the drop occurring in spring 2026 (alongside the wind shift) rather than at the October 2025 switch.
 
 **The share fell because quarter-hour steps grew, not because hour steps shrank.** Mean daily step mass at the
 hour boundary: DK1 27 772 → 27 505 MW (CI includes 0), DK2 −6%. Off-boundary mass: DK1 +52%, DK2 +31% (post-hoc, T4).
@@ -80,20 +82,20 @@ Quarter-hour steps existed before (15-min intraday and imbalance since 2023–20
 ![Per cable](fig/f3_per_cable.png)
 
 **Per cable.** Six of seven SDAC connections fell by 5.8–20.5 pp; Konti-Skan (DK1–Sweden) fell until it returned
-to hourly schedules on 30 June 2026 (−4.7 pp over the window, CI includes 0). The Great Britain cable
+to hourly schedules during June 2026 (fully hourly from July; −4.7 pp over the window, CI includes 0). The Great Britain cable
 (Viking Link), outside SDAC, stayed at H ≈ 0.99 (−0.3 pp, CI includes 0), which argues against a dataset-wide processing change
-(post-hoc control).
-The DK1–Sweden cable becomes hourly-like again from July 2026 (monthly H 0.33 in May → 0.62 in July). Its
-day-ahead schedule is hourly again from July too (below), so this is a schedule change, not a sensor one; why the
-border went back to hourly is not established (the protocol lists Konti-Skan QPRE as a candidate). It coincides
+(post-hoc control). Because Viking Link carries high hourly-step mass when online (139/140 valid days of 151 across the windows), its two-week outage in mid-May 2026 caused the sharp temporary dip in aggregate DK1 H (to ~30% on the timeline above) and contributes a small compositional effect to the overall W26−W25 difference.
+The DK1–Sweden cable becomes hourly-like again from June/July 2026 (monthly schedule hour-share 0.34 in May → 0.49 in June → hourly from July; monthly flow H 0.33 in May → 0.62 in July). Its
+day-ahead schedule is hourly again too (below), so this is a schedule change, not a sensor one; why the
+border went back to hourly is not established (the protocol lists Konti-Skan QPRE — Quarterly Polarity Reversal Elimination — as a candidate). It coincides
 with DK1's partial rebound in late summer.
 
 ![Schedules](fig/f8_schedules.png)
 
 **Schedules, an independent source (post-hoc, T6).** ENTSO-E day-ahead scheduled exchanges per border: the share of
 quarter-to-quarter schedule change that happens at the full hour is hourly until September 2025 (most borders are
-published at hourly resolution then, so this is by construction), and 0.25–0.51 on every SDAC border from October
-2025, except DK1–Sweden, which is back to hourly from July 2026. GB stays hourly throughout. After the switch,
+published at hourly resolution then, so this is by construction), and 0.25–0.60 on every SDAC border from October
+2025, except DK1–Sweden, which returns toward hourly in June and is fully hourly from July 2026. GB stays hourly throughout. After the switch,
 day-ahead schedule changes explain 19–71% of the off-hour quarter-boundary flow changes, depending on the cable. A SCADA
 measurement change cannot produce this, so a measurement artefact is an unlikely explanation, although the
 pre-registered cap stays.
@@ -102,9 +104,9 @@ pre-registered cap stays.
 
 **The wind control moved**: −4.1 pp in DK1 and −3.9 pp in DK2, CI excluding 0. That triggers the pre-registered cap
 (and, as noted above, wind turned out not to be a valid control).
-Post-hoc splits (T2–T4) show the shift sits on days with at least one non-positive day-ahead price (DK1 41% → 33%),
-while on other days it is −0.8 / −1.7 pp. About 1.6 of DK1's 4.1 pp comes only from fewer such days (71 → 33). Ordinary-day changes
-still exclude 0. Wind lost hour-boundary step mass (−21% / −33%) and gained none elsewhere, the reverse of added
+Post-hoc splits (T2–T4) show the shift sits on days with at least one non-positive day-ahead price (hourly mean ≤ 0; days with only individual negative quarters fall in "other days"; DK1 41% → 33%),
+while on other days it is −0.9 / −1.7 pp. About 1.6 of DK1's 4.1 pp comes only from fewer such days (71 → 33). Ordinary-day changes
+still exclude 0. Wind lost hour-boundary step mass (−21% / −33%) and also lost 16% of off-boundary mass in DK2 (flat in DK1), the reverse of added
 measurement noise. The most likely reading is that wind is not a clean
 control: it is curtailed at negative prices, and curtailment followed hourly prices before October 2025. This is an
 inference, not a verified mechanism; the interconnector decline is the same on ordinary days (−9.4 / −7.4 pp).
@@ -138,7 +140,8 @@ October 2025 timing argues against it as the main cause, but it is not ruled out
   confirms the measurement after the switch, not before it.
 - **A measure that ignores ramp length (T12).** The share of 5-minute flow change at :20, :30, :35, :45 (positions
   an hourly ramp never reaches) rose at every candidate date, but also at the 18 Feb 2025 ramp change itself
-  (+6.2 / +3.3 pp), so it is not fully ramp-proof in practice. On other HVDC cables (ENTSO-E 15-minute flows),
+  (+6.2 / +3.3 pp), so it is not fully ramp-proof in practice. On other HVDC cables (ENTSO-E 15-minute flows;
+  descriptive point estimates only, as 28-day windows are too short for 7-day block CIs),
   the share of change into the :30 quarter rose at the day-ahead switch on NorNed (+7.8 pp) but not on NordLink;
   cables outside SDAC (North Sea Link, BritNed) did not rise. NorNed also rose at the 15-minute intraday start
   (19 Mar 2025, +11.5 pp). Pre-registered reading: partial replication.
@@ -167,7 +170,7 @@ control moving.
   (Kontek), so comparisons across those dates depend on the window (−13/−17 pp with ±10 min, −2 pp with ±5 min,
   −15/−16 pp with ±15 min). A measure built to ignore ramp length still moved at the ramp change (T12).
 - H is computed on gross per-cable movement; on the net area exchange the 2025→2026 change is −5.6 / −3.8 pp.
-- Imbalance prices (post-hoc T10): no trace in aFRR at the hour boundary (within routine variation); in DK2
+- Imbalance prices (post-hoc T10, no Benjamini–Hochberg multiple-testing adjustment): no trace in aFRR at the hour boundary (within routine variation); in DK2
   only, the excess of >100 EUR/MWh deviations in the first quarter of the hour disappeared at the switch (−6 pp,
   outside all placebo dates; one of about ten secondary looks).
 - SCADA data are upscaled measurements and "errors will generally not be corrected" (Energinet). A refetch of one
@@ -197,4 +200,4 @@ Every headline number reproduced exactly, and the October 2025 step survived eve
 version adopts its corrections: the two-stage framing, block-bootstrap intervals, the ramp-length caveat, and
 dropping the "exactly 1.00" and wind-control readings.
 
-*Data: Energi Data Service (Energinet), CC BY 4.0; ENTSO-E Transparency Platform. Code available on request.*
+*Source: Energinet (Energi Data Service), CC BY 4.0; ENTSO-E Transparency Platform.*

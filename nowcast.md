@@ -1,8 +1,6 @@
 # Forecasting the Danish imbalance price 30 minutes to 3 hours ahead
 
-*Status 21 Nov 2026 (revised after an independent audit, see the end). Backtest done; the selected model has run live since 13 Nov and is scored against
-simple rules and, since amendment A5 (16 Nov, before any look), against a linear quantile regression on the same
-inputs. The live comparison stays sealed until fixed dates (below).*
+*Status Dec 2026 (revised after an independent audit, see the end). Backtest done; the selected model (`V3`) has run live since 13 Nov alongside shadow ensembles (`V3E`), an mFRR-enhanced variant (`F6L`, since 15 Nov), simple rules, and — since amendment A5 (16 Nov, before any look) — a linear quantile regression on the same inputs. Live model-vs-rule scores stay sealed until fixed dates (below).*
 
 ## The question
 - For each 15-minute quarter in DK1 and DK2: what is the gap between the imbalance price and the day-ahead
@@ -61,8 +59,6 @@ inputs. The live comparison stays sealed until fixed dates (below).*
 - **Part 3, tail.** Empirical residuals up to their 95% quantile, a generalized Pareto distribution above.
 - The three parts combine into a mixture, read off at 21 quantiles.
 
-![V3 skill](fig/n4_v3_skill.png)
-
 | Area | Ahead | CRPS vs best simple rule | CRPS vs trailing-window rule (audit) | CRPS vs linear model, same inputs | Mean absolute error |
 |---|---|---|---|---|---|
 | DK1 | 30 min | **4.9% better** | **3.5% better** | **1.8% better** | **2.7% better** |
@@ -102,6 +98,8 @@ the inputs, not in the non-linear model.*
 
 ![Tried](fig/n5_tried.png)
 
+*Round-2 model-only experiments on V3's fixed 32-feature set ("V4" in the stacking rows denotes the GRU sequence net). Neither alternative model families nor residual post-processing cleared noise; subsequent gains came from multi-variant averaging (V3E, ~+1%, audit finding) and new input data (mFRR activations in Round 3 below).*
+
 - **Sequence neural net.** A GRU over the raw last hour of 1-minute aFRR and 5-minute wind, solar and flow
   errors, plus V3's inputs; 3 seeds; Kaggle GPU. It came out 3.9% worse than V3 on average. Its 99% tail is
   better than V3's.
@@ -126,22 +124,22 @@ the inputs, not in the non-linear model.*
   feature variants gains about 1% in every cell (found by the audit after the fact, so it is a candidate, not a
   result). Large further gains need new information, not more model.
 
-## Is it worth money? Withdrawn and being redone
-- An earlier version of this section said that V3 does not beat closing every wind error. That calculation was
-  wrong: it charged the part of the wind error that cannot be closed only when the position was left open.
-- **Corrected reading (descriptive, post hoc).** Only the error visible at gate closure can be closed. For that
-  part, leaving it open when V3 expects a gain earned about 3.5 EUR per MWh of error in both areas (90% interval
-  1.5–5.9). A one-line rule (leave it open when it has the sign of the current aFRR activation) earned 2.3–2.8,
-  and the difference between the two is within noise. Half of the value came from five days.
-- The day-ahead price stands in for the intraday close-out price; the bias this causes has an unknown sign.
-- A new value study, with this accounting and one-line rules as comparators, will be pre-registered and run on
-  new data before any money figure is claimed.
+## Is it worth money? v1 withdrawn; corrected v2 running live
+- **Why v1 was withdrawn.** An earlier calculation claimed V3 did not beat closing every wind error. The independent audit caught a BRP accounting error: only the forecast error visible at gate closure (`v̂`) can be closed intraday, while the unobserved residual (`v − v̂`) settles at the imbalance price under either decision and cancels out. Version 1 charged that residual only when the position was left open.
+- **Corrected backtest (pre-registered v2 accounting, reused Mar–Oct 2026 months, 23,115 quarters/area, primary close-out fee `c = 0.23 EUR/MWh`):**
+  - Leaving `v̂` open when `V3` expects a gain earned **3.83 EUR/MWh** (90% CI 1.69–6.06) in DK1 and **3.70 EUR/MWh** (1.88–5.64) in DK2, against the best one-line rule `R_afrr` at **3.27 EUR/MWh** (1.34–5.24) in DK1 and **1.56 EUR/MWh** (−2.58–5.13) in DK2 (`R_last`: 2.81 / 0.19).
+  - The difference `V3 − best rule` (+0.56 [98.75% CI −1.73, 2.21] in DK1; +2.14 [−4.47, 5.63] in DK2) is within noise. At `c = 0`, V3 earns 3.70 / 3.31 vs `R_afrr` 2.24 in DK1. Roughly half of the value comes from the top 5 days (54% DK1, 48% DK2).
+  - Adding the mFRR activation feed (`F6a`) raises backtest value to **5.54 / 5.78 EUR/MWh** (DK1/DK2), though a one-line rule on the same mFRR feed (`R_eam`) captures most of that gain.
+- **Proxy caveat.** Because no open continuous-intraday price exists, the day-ahead price stands in for the intraday close-out price; for selective policies and policy differences, the bias this introduces has an unknown sign. No annual portfolio EUR figure is claimed.
+- **Live v2.1 test (running since 16 Nov 2026).** The corrected value study (v2/v2.1, comparing live `V3`, `V3E`, and `F6L` against `R_afrr`, `R_last`, `R_eam`, `close_always`, and `leave_always`) was frozen on 15 Nov 2026 and has run live since 16 Nov — first descriptive look **18 Dec 2026**, 90-day decision **18 Feb 2027**.
 
 ## Live test (running)
-- V3 issues forecasts every 15 minutes beside the simple rules; scores are computed daily.
+- V3 issues forecasts every 15 minutes beside shadow variants (`V3E`, `F6L`) and simple rules; scores are computed daily into an append-only ledger.
 - **Sealed until fixed dates**, so nothing is tuned on live results:
-  - 18 Dec 2026, a descriptive look (28 days);
-  - 18 Feb 2027, the decision (90 days).
+  - **16 Dec 2026** — Round 1 (`M1` direction skill, ≥ 28 days live);
+  - **18 Dec 2026** — Round 2/3 descriptive 28-day checkpoint (`V3`, `V3E`, `F6L` vs rules and linear benchmark `C3`, plus value study v2.1);
+  - **27 Dec 2026** — Running-quarter mFRR read forward test (28-day window);
+  - **18 Feb 2027** — Primary 90-day decision (`V3`, `V3E`, `F6L`, and value study v2.1).
 - **Minimum detectable effect** (from the backtest bootstrap): 2.2–4.1% CRPS at 28 days, 1.2–2.3% at 90 days.
   A true gain of 1–2% may need the full 90 days. Against the linear model the backtest margin at 1 h and 3 h
   (0.2–0.7%) is below the 90-day detectable effect, so the live test will most likely *not* show a gain over it
@@ -153,7 +151,7 @@ the inputs, not in the non-linear model.*
 
 | Area | 30 min | 1 h | 3 h |
 |---|---|---|---|
-| DK1 | **+3.8%** | **+1.2%** | +0.4% |
+| DK1 | **+3.8%** | **+1.2%** | **+0.4%** |
 | DK2 | **+2.4%** | **+1.0%** | +0.2% |
 
   *CRPS gain over V3, same reused months; bold: interval excludes zero.*
@@ -167,7 +165,7 @@ the inputs, not in the non-linear model.*
   of what the model earns; the model's extra margin is within noise. The information is in the feed.
 - **Reading the running quarter (measured live, 13–21 Nov 2026).** The same feed shows the direction of the
   *current* quarter's imbalance price before the price itself is published: at the start of the quarter in 45%
-  of quarters, 15 minutes in for 94%, i.e. 30–45 minutes before publication. When the price does move away from
+  of quarters, 15 minutes in for 94% of quarters over 13–21 Nov (807 quarters; 93% over the 13–20 Nov window plotted below, 764 quarters), i.e. 30–45 minutes before publication. When the price does move away from
   day-ahead, the direction read 15 minutes in was wrong in 0–0.5% of quarters (most mismatches are quarters
   with an activation but no price move). This follows from Energinet's pricing rule (the imbalance price is set
   by the dominating mFRR activation), so the finding is the *timing*, not a model. The activation prices arrive
@@ -184,12 +182,13 @@ the inputs, not in the non-linear model.*
 - Pre-registered factors tested as additions to V3's spike probability (|gap| > 100 EUR/MWh): weather-model
   disagreement, wind-forecast ramps, storms, neighbours' imbalance, lightning, holidays and DST, geomagnetic
   storms (Kp) and World Cup matches. None improved the forecast in either area.
-- **Outage messages (REMIT UMM, Nord Pool).** Two further pre-registered factors from the same screen: the number
-  of unplanned-unavailability messages for the Danish areas in the 6 hours before the quarter, and a self-exciting
-  (Hawkes) intensity of those messages fitted on training data only. Neither helped: the change in the spike
+- **Outage messages (REMIT UMM, Nord Pool).** Two further pre-registered factors from the same screen: a raw
+  unfiltered count of unplanned-unavailability messages in the 6 hours before the quarter (without area, MW magnitude,
+  or active event-window filtering), and a self-exciting (Hawkes) intensity fitted on training data only. Neither helped: the change in the spike
   forecast was −0.02% [−0.45, 0.52] and +0.15% [−0.46, 0.80] in DK1, −0.02% [−0.15, 0.10] and −0.33%
-  [−0.82, −0.08] in DK2 (the last one slightly worse). Outage news either reaches the price through the activation
-  data the model already sees, or arrives too rarely in these months to matter. *Reported after Nord Pool confirmed
+  [−0.82, −0.08] in DK2 (the last one slightly worse). Raw counts either reach the price through the activation
+  data the model already sees, or dilute genuine large outages with minor notices. For structured REMIT UMM
+  extraction (hybrid LLM + rules) and the daily grounded market brief, see **[REMIT UMM Parser & Verified Morning Brief](ai-umm-brief.md)**. *Reported after Nord Pool confirmed
   that aggregated results may be published (Dec 2026); no message text is reproduced. Source: Nord Pool REMIT UMM.*
 
 ## Independent audit (15 Nov 2026)
@@ -198,4 +197,4 @@ the inputs, not in the non-linear model.*
 - Changed here as a result: the stronger rule comparison, the price-lag figures, the history-vintage
   statement, the "ceiling" reading, the seed caveat, and the withdrawn money section.
 
-*Data: Energi Data Service (Energinet), CC BY 4.0; ENTSO-E Transparency Platform; Nord Pool REMIT UMM (aggregated only). Code available on request.*
+*Source: Energinet (Energi Data Service), CC BY 4.0; ENTSO-E Transparency Platform; Nord Pool REMIT UMM (aggregated metrics only; no raw messages redistributed).*
