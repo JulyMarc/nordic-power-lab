@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Components: REMIT UMM Extraction &amp; Verified Morning Market Brief &mdash; Nordic Power Lab</title>
+<link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 600;
+font-display:swap;src:url(/fonts/familjen-grotesk-latin.woff2) format("woff2")}
+:root{--ground:oklch(97.5% .004 240);--ink:oklch(20% .01 250);--muted:oklch(48% .01 250);
+--line:oklch(88% .006 250);--surface:oklch(94.5% .005 240);--accent:oklch(47% .19 262);
+--up:#d9622b;--down:#3a6ea5;--deep:#1f4e79;--none:#9e978b;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);--muted:oklch(72% .01 250);
+--line:oklch(32% .01 250);--surface:oklch(21% .01 250);--accent:oklch(72% .13 262);
+--up:#f0844e;--down:#6ca6e0;--deep:#8cc2ff;--none:#706b63}}
+:root[data-theme=dark]{--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);
+--muted:oklch(72% .01 250);--line:oklch(32% .01 250);--surface:oklch(21% .01 250);
+--accent:oklch(72% .13 262);--up:#f0844e;--down:#6ca6e0;--deep:#8cc2ff;--none:#706b63}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.55 "Familjen Grotesk",system-ui,
+-apple-system,"Segoe UI",Roboto,sans-serif;font-kerning:normal;max-width:1080px;margin:0 auto;
+padding:24px 16px 40px}
+nav.crumb{padding-block:0 16px;font-size:15px;color:var(--muted)}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;
+text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+h1{font-size:clamp(24px,3vw,30px);line-height:1.18;font-weight:600;letter-spacing:-.01em;
+margin:0 0 6px}
+h2{font-size:20px;font-weight:600;margin:40px 0 8px;border-top:1px solid var(--line);
+padding-top:20px}
+h3{font-size:15.5px;line-height:1.4;margin:6px 0 8px;font-weight:600}
+p.sub,p.note{color:var(--muted);margin:4px 0 12px;max-width:72ch}p.note{font-size:14.5px}
+.stamp{margin:12px 0 18px;padding:10px 14px;border-left:2px solid var(--accent);
+background:var(--surface);font-size:14.5px;color:var(--muted);max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px 28px}
+figure{margin:0;min-width:0}figure.narrow{max-width:500px}
+figure.track-fig{max-width:720px;margin:0 0 14px}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{font-family:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,
+"DejaVu Sans",sans-serif!important}
+.card{background:var(--surface);border-radius:8px;padding:14px 16px}
+.card p.lead{font-size:17px;font-weight:600;margin:0 0 6px}.card ul{margin:0;padding-left:18px}
+.card li{margin:2px 0}
+details{margin:6px 0 0;font-size:14px}summary{color:var(--muted);cursor:pointer}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:4px 10px 4px 0;border-bottom:1px solid var(--line);text-align:left;
+white-space:nowrap}
+th{color:var(--muted);font-weight:500}.wrap{overflow-x:auto}
+.ms-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 24px;
+margin:8px 0 20px}
+.ms-h{display:flex;flex-direction:column;font-size:14.5px}
+.ms-h span,.ms-s{color:var(--muted);font-size:13.5px}
+.track{height:8px;background:var(--line);border-radius:4px;margin:6px 0 3px;overflow:hidden}
+.fill{height:100%;background:var(--down)}
+.health .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:2px 8px;border-radius:10px;background:var(--surface);
+color:var(--muted)}
+.chip.bad{background:#f6dccd;color:#8a3510;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.bad{
+background:#472213;color:#f5b598}}
+:root[data-theme=dark] .chip.bad{background:#472213;color:#f5b598}
+.keys{margin:0 0 4px;font-size:13.5px;color:var(--muted)}.k{margin-right:12px;white-space:nowrap}
+.k i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;
+vertical-align:-1px}
+.k.line i{height:3px;width:14px;vertical-align:3px;border-radius:0}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);
+font-size:13px}
+
+
+.hero{padding:18px 0 10px}.hero .eyebrow{color:var(--muted);font-size:14px;margin:0}
+.hero h1{margin:4px 0 8px}.tagline{max-width:70ch;margin:0 0 10px}
+.updated{color:var(--muted);font-size:14px;margin:0 0 4px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.pill.ok{color:var(--up);border:1px solid var(--up)}.pill.delayed{color:var(--down);border:1px solid var(--down);background:var(--surface);font-weight:700;letter-spacing:.04em}
+.cadence{color:var(--muted);font-size:13px;margin:0 0 10px}
+.links a{margin-right:10px}
+.score ul{list-style:none;padding:0;margin:8px 0 0}
+.score li{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.score .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);flex:none}
+.score .tag.live-tag{color:var(--up);border-color:var(--up)}
+.hit{color:var(--up);font-weight:600}.miss{color:var(--down);font-weight:600}
+.arts{margin:0;padding:0;list-style:none}.arts li{padding:8px 0;border-top:1px solid var(--line)}
+details summary{cursor:pointer;color:var(--muted)}
+
+.prose img{max-width:100%;height:auto}
+.prose table{margin:12px 0;border-collapse:collapse;font-size:14.5px}
+.prose th,.prose td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:normal}
+.prose code{background:var(--surface);padding:0 4px;border-radius:3px;font-size:.92em}
+.prose pre{background:var(--surface);padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:14px}
+.prose pre code{background:none;padding:0}
+.prose blockquote{border-left:3px solid var(--accent);background:var(--surface);margin:10px 0;padding:6px 14px;color:var(--muted)}
+.prose h2{border-top:1px solid var(--line);padding-top:18px;margin-top:32px}
+.prose hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+</style></head><body>
+<nav class="crumb"><a href="/">N. Aliev</a> / <a href="/nordic-power-lab/">Nordic Power Lab</a></nav>
+<article class="prose">
+<h1 id="ai-components-remit-umm-extraction-verified-morning-market-brief">AI Components: REMIT UMM Extraction &amp; Verified Morning Market Brief</h1>
+<p><em>Status Dec 2026. Two production-oriented LLM workflows built on live Danish power market data and evaluated quantitatively against deterministic baselines — not prompt demos.</em></p>
+<hr />
+<h2 id="1-remit-umm-hybrid-extractor">1. REMIT UMM Hybrid Extractor</h2>
+<h3 id="why-it-matters-on-a-power-desk">Why it matters on a power desk</h3>
+<p>Urgent Market Messages (REMIT UMMs) report generation, transmission, and consumption outages across the Nordic grid. Nord Pool's public feed provides structured flags (<code>messageType</code>, <code>unavailabilityType</code>), but two critical signals live in multilingual free text (Danish, Swedish, Norwegian, German, English):</p>
+<ol>
+<li><strong>Grid / TSO constraints</strong> — capacity reductions ordered by a TSO or caused by substation/grid work rather than an asset fault are invisible in structured unavailability flags.</li>
+<li><strong>Free-text notices (<code>messageType = 5</code>)</strong> — direction (<code>reduction</code> vs <code>increase</code> vs <code>info</code>) and MW magnitude are often stated only in prose.</li>
+</ol>
+<h3 id="task-schema-150-message-gold-set">Task schema &amp; 150-message gold set</h3>
+<p>A label guide was frozen before any annotation:
+- <strong>Task A (cause class, all messages):</strong> 5-way classification into <code>planned</code>, <code>forced</code>, <code>grid</code>, <code>info</code>, or <code>unknown</code> (free text overrides structured flags when they conflict).
+- <strong>Task B (<code>messageType = 5</code> free text):</strong> structured extraction of <code>asset</code>, <code>direction</code> (<code>reduction</code> / <code>increase</code> / <code>info</code>), <code>mw</code>, <code>start</code>, and <code>end</code>.
+- <strong>Sample:</strong> 150 stratified DK1/DK2 UMMs (Nov 2024 – Nov 2026), split into <strong>49 dev</strong> and <strong>101 held-out test</strong> messages (gold class counts: 61 <code>forced</code>, 51 <code>planned</code>, 19 <code>grid</code>, 17 <code>info</code>, 2 <code>unknown</code>). Each message was labelled blind by two frontier LLMs (Sonnet, Opus) against the frozen guide: 135/150 agreed initially; the remaining 15 were adjudicated against the guide with logged reasons.</p>
+<h3 id="systems-evaluated-held-out-test-n-101-scored-once-per-system">Systems evaluated (held-out test, <code>n = 101</code>, scored once per system)</h3>
+<ul>
+<li><strong><code>S</code> (Structured fields only):</strong> Maps <code>messageType</code> and <code>unavailabilityType</code> directly.</li>
+<li><strong><code>R</code> (Keyword rules):</strong> Multilingual regex rules (DA/SV/NO/DE/EN) tuned on <code>dev</code> only, falling back to <code>S</code>.</li>
+<li><strong><code>L</code> (LLM — Haiku):</strong> <code>claude-haiku-5-5</code>, strict JSON output, one message per call.</li>
+<li><strong><code>H</code> (Hybrid router):</strong> Runs deterministic rules <code>R</code> first on <code>messageType</code> 1–3; routes unmatched messages and all free-text <code>messageType = 5</code> notices to <code>L</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>System (test, <code>n = 101</code>)</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">Macro-F1</th>
+<th style="text-align: right;">Recall <code>grid</code> (<code>n = 15</code>)</th>
+<th style="text-align: right;">Type-5 Dir / MW</th>
+<th style="text-align: right;">LLM calls</th>
+<th style="text-align: right;">Median latency</th>
+<th style="text-align: right;">Notional cost / 1k msgs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S</code> Structured fields only</td>
+<td style="text-align: right;">0.72</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">— / 0.93</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0 s</td>
+<td style="text-align: right;">$0.00</td>
+</tr>
+<tr>
+<td><code>R</code> Keyword rules (dev-tuned)</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">0.64</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.67 / 0.59</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0 s</td>
+<td style="text-align: right;">$0.00</td>
+</tr>
+<tr>
+<td><code>L</code> LLM (<code>claude-haiku-5-5</code>)</td>
+<td style="text-align: right;">0.83</td>
+<td style="text-align: right;"><strong>0.73</strong></td>
+<td style="text-align: right;"><strong>0.93</strong> (14/15)</td>
+<td style="text-align: right;">0.85 / 0.93</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">6.5 s / msg</td>
+<td style="text-align: right;">~$0.85–$5.25*</td>
+</tr>
+<tr>
+<td><code>H</code> Hybrid (rules → LLM)</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">0.73</td>
+<td style="text-align: right;"><strong>0.89 / 0.96</strong></td>
+<td style="text-align: right;"><strong>53 (−48%)</strong></td>
+<td style="text-align: right;">6.9 s on LLM subset (0 s on 48%)</td>
+<td style="text-align: right;">~$0.52*</td>
+</tr>
+</tbody>
+</table>
+<p><em>*Notional API cost reflects prompt caching: ~$5.25/1k cold vs ~$0.85/1k cached for <code>L</code>, and ~$0.52/1k cached for <code>H</code>. Latency is measured end-to-end through the CLI wrapper.</em></p>
+<p><strong>Paired bootstrap intervals (90% CI on test):</strong>
+- <code>L − S</code>: accuracy <strong>+0.11 [+0.01, +0.21]</strong>, macro-F1 <strong>+0.29 [+0.22, +0.39]</strong>.
+- <code>R − S</code>: macro-F1 <strong>+0.19 [+0.13, +0.29]</strong>.
+- <code>L − R</code>: accuracy −0.01 [−0.09, +0.06], macro-F1 +0.10 [−0.01, +0.21].</p>
+<h3 id="engineering-takeaways">Engineering takeaways</h3>
+<ul>
+<li><strong>Structured flags miss 100% of grid/TSO causes</strong> (<code>0.00</code> recall).</li>
+<li><strong>Rules match LLM headline accuracy on routine outages, but overfit and miss tail classes:</strong> <code>R</code> drops from <code>0.98</code> accuracy on <code>dev</code> to <code>0.84</code> on <code>test</code>, finds fewer than half of <code>grid</code> constraints (7/15 vs 14/15 for <code>L</code>), and drops to <code>0.59</code> on free-text MW extraction.</li>
+<li><strong>Hybrid routing cuts LLM volume by 48%</strong> (53 vs 101 calls) while retaining the best Type-5 extraction (<code>0.89</code> direction / <code>0.96</code> MW) and ~96% of pure-LLM macro-F1 (<code>0.70</code> vs <code>0.73</code>).</li>
+<li><strong>Run-to-run stability:</strong> 3 repeated <code>dev</code> runs of <code>L</code> agreed at 0.96–0.98 accuracy.</li>
+<li><strong>Downstream link:</strong> An earlier raw-count UMM feature (unfiltered by area, MW, or active event window) did not improve imbalance spike forecasts (<a href="/nordic-power-lab/nowcast/">nowcast.md</a>). Structured active-MW outage features are the next candidate.</li>
+</ul>
+<h3 id="caveats-data-rights">Caveats &amp; data rights</h3>
+<ul>
+<li><strong>Pending human audit (model-judges-model caveat):</strong> Both the dual-annotator gold labels and the <code>L</code>/<code>H</code> extractor used Claude models, so correlated model errors are invisible. A manual human audit of 30 agreed labels is pending and noted explicitly before treating these F1 figures as human-ground-truth.</li>
+<li><strong>No raw message text redistributed:</strong> Nord Pool confirmed (Dec 2026) that read-only research access, aggregated metrics, model evaluation results, and an <code>ID + derived labels</code> dataset (without message content) may be published. <strong>Source: Nord Pool REMIT UMM.</strong></li>
+</ul>
+<hr />
+<h2 id="2-verified-morning-market-brief-briefpy">2. Verified Morning Market Brief (<code>brief.py</code>)</h2>
+<h3 id="why-it-matters">Why it matters</h3>
+<p>An LLM market summary that misstates a single price, flips a <code>+</code>/<code>−</code> sign, or hallucinates a peak hour is worse than no summary at all. The morning brief pipeline separates <strong>SQL fact computation</strong>, <strong>prose generation</strong>, and <strong>deterministic verification</strong> so no unverified number can reach the output.</p>
+<h3 id="pipeline-architecture">Pipeline architecture</h3>
+<ol>
+<li><strong>Deterministic SQL fact extraction (<code>facts()</code>):</strong> Queries the DuckDB vintage store for the current Copenhagen delivery day (DST-aware UTC bounds) and prior day across DK1, DK2, and DE. Produces <strong>19 atomic facts</strong> (<code>[F1]..[F19]</code>): day-ahead mean, lowest/highest quarter with local time, negative-price quarter count, day-over-day change, DE mean, hourly wind forecast energy and peak MW, plus yesterday's imbalance direction breakdown and largest <code>imbalance − day-ahead</code> gap. No database lock is held during the LLM call.</li>
+<li><strong>Constrained generation:</strong> Prompts <code>claude-sonnet-5-5</code> to write a 4–6 sentence trader brief using <em>only</em> the supplied display strings, tagging every numeric claim inline with <code>[F1]..[F19]</code> — no derived arithmetic, no rounding, no extra dates.</li>
+<li><strong>Deterministic citation verifier (<code>check()</code>):</strong> Scans every segment up to each <code>[Fn]</code> tag and rejects the draft if any number is untagged, any tag is unknown, or any number is absent from the cited fact's exact display string. On rejection, the LLM receives one retry with the exact violation list; if the retry still fails, the pipeline falls back to a deterministic template (<code>template()</code>).</li>
+<li><strong>Online mutation testing (<code>mutation_test()</code>):</strong> On every daily run, the pipeline mutates a cited number in the final brief (+1 to its last digit) and asserts that <code>check()</code> catches the tampered string.</li>
+</ol>
+<h3 id="live-track-record-14-nov-7-dec-2026">Live track record (14 Nov – 7 Dec 2026)</h3>
+<ul>
+<li><strong>24 / 24 consecutive daily runs</strong> succeeded via LLM (<code>0</code> retries needed, <code>0</code> template fallbacks).</li>
+<li><strong>19 / 19</strong> grounded facts per brief; <strong>24 / 24</strong> passed the daily mutation check.</li>
+<li><strong>Latency:</strong> median <strong>12.8 s</strong> (range 7.5–17.9 s).</li>
+<li><strong>Cost:</strong> median <strong>$0.08 / day</strong> (range $0.07–$0.21).</li>
+</ul>
+<h3 id="verifier-audit-engineering-rigor">Verifier audit &amp; engineering rigor</h3>
+<p>During the December 2026 code audit, static review uncovered two subtle edge cases in the initial <code>check()</code> implementation before any live error occurred:
+1. <strong>Sign-stripping defect:</strong> <code>lstrip("+-−")</code> stripped leading signs before comparing extracted tokens against the fact's display string — meaning a flipped sign (e.g., <code>-55.7 EUR/MWh [F5]</code> when <code>[F5]</code> was <code>+55.7 EUR/MWh</code>) would have passed silently.
+2. <strong>Timestamp splitting:</strong> The numeric regex split <code>HH:MM</code> timestamps (e.g. <code>08:30</code>) into standalone integers (<code>08</code>, <code>30</code>), allowing a wrong numeric claim matching a minute value to pass.</p>
+<p>Both defects were logged in <a href="/nordic-power-lab/INCIDENTS.html">INCIDENTS.md</a> and addressed by separating <code>HH:MM</code> timestamp tokenization, enforcing explicit sign preservation on signed facts, and adding a sign-flip regression test alongside numeric mutation testing.</p>
+<hr />
+<p><em>Source: Energinet (Energi Data Service), CC BY 4.0; ENTSO-E Transparency Platform; Nord Pool REMIT UMM (aggregated metrics only; no raw messages redistributed).</em></p>
+</article>
+<footer>Rendered from the public source; the landing lives at <a href="/nordic-power-lab/">/nordic-power-lab/</a>.</footer>
+</body></html>

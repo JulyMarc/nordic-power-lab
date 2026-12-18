@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nordic Power Lab &mdash; Nordic Power Lab</title>
+<link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 600;
+font-display:swap;src:url(/fonts/familjen-grotesk-latin.woff2) format("woff2")}
+:root{--ground:oklch(97.5% .004 240);--ink:oklch(20% .01 250);--muted:oklch(48% .01 250);
+--line:oklch(88% .006 250);--surface:oklch(94.5% .005 240);--accent:oklch(47% .19 262);
+--up:#d9622b;--down:#3a6ea5;--deep:#1f4e79;--none:#9e978b;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);--muted:oklch(72% .01 250);
+--line:oklch(32% .01 250);--surface:oklch(21% .01 250);--accent:oklch(72% .13 262);
+--up:#f0844e;--down:#6ca6e0;--deep:#8cc2ff;--none:#706b63}}
+:root[data-theme=dark]{--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);
+--muted:oklch(72% .01 250);--line:oklch(32% .01 250);--surface:oklch(21% .01 250);
+--accent:oklch(72% .13 262);--up:#f0844e;--down:#6ca6e0;--deep:#8cc2ff;--none:#706b63}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.55 "Familjen Grotesk",system-ui,
+-apple-system,"Segoe UI",Roboto,sans-serif;font-kerning:normal;max-width:1080px;margin:0 auto;
+padding:24px 16px 40px}
+nav.crumb{padding-block:0 16px;font-size:15px;color:var(--muted)}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;
+text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+h1{font-size:clamp(24px,3vw,30px);line-height:1.18;font-weight:600;letter-spacing:-.01em;
+margin:0 0 6px}
+h2{font-size:20px;font-weight:600;margin:40px 0 8px;border-top:1px solid var(--line);
+padding-top:20px}
+h3{font-size:15.5px;line-height:1.4;margin:6px 0 8px;font-weight:600}
+p.sub,p.note{color:var(--muted);margin:4px 0 12px;max-width:72ch}p.note{font-size:14.5px}
+.stamp{margin:12px 0 18px;padding:10px 14px;border-left:2px solid var(--accent);
+background:var(--surface);font-size:14.5px;color:var(--muted);max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px 28px}
+figure{margin:0;min-width:0}figure.narrow{max-width:500px}
+figure.track-fig{max-width:720px;margin:0 0 14px}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{font-family:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,
+"DejaVu Sans",sans-serif!important}
+.card{background:var(--surface);border-radius:8px;padding:14px 16px}
+.card p.lead{font-size:17px;font-weight:600;margin:0 0 6px}.card ul{margin:0;padding-left:18px}
+.card li{margin:2px 0}
+details{margin:6px 0 0;font-size:14px}summary{color:var(--muted);cursor:pointer}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:4px 10px 4px 0;border-bottom:1px solid var(--line);text-align:left;
+white-space:nowrap}
+th{color:var(--muted);font-weight:500}.wrap{overflow-x:auto}
+.ms-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 24px;
+margin:8px 0 20px}
+.ms-h{display:flex;flex-direction:column;font-size:14.5px}
+.ms-h span,.ms-s{color:var(--muted);font-size:13.5px}
+.track{height:8px;background:var(--line);border-radius:4px;margin:6px 0 3px;overflow:hidden}
+.fill{height:100%;background:var(--down)}
+.health .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:2px 8px;border-radius:10px;background:var(--surface);
+color:var(--muted)}
+.chip.bad{background:#f6dccd;color:#8a3510;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.bad{
+background:#472213;color:#f5b598}}
+:root[data-theme=dark] .chip.bad{background:#472213;color:#f5b598}
+.keys{margin:0 0 4px;font-size:13.5px;color:var(--muted)}.k{margin-right:12px;white-space:nowrap}
+.k i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;
+vertical-align:-1px}
+.k.line i{height:3px;width:14px;vertical-align:3px;border-radius:0}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);
+font-size:13px}
+
+
+.hero{padding:18px 0 10px}.hero .eyebrow{color:var(--muted);font-size:14px;margin:0}
+.hero h1{margin:4px 0 8px}.tagline{max-width:70ch;margin:0 0 10px}
+.updated{color:var(--muted);font-size:14px;margin:0 0 4px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.pill.ok{color:var(--up);border:1px solid var(--up)}.pill.delayed{color:var(--down);border:1px solid var(--down);background:var(--surface);font-weight:700;letter-spacing:.04em}
+.cadence{color:var(--muted);font-size:13px;margin:0 0 10px}
+.links a{margin-right:10px}
+.score ul{list-style:none;padding:0;margin:8px 0 0}
+.score li{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.score .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);flex:none}
+.score .tag.live-tag{color:var(--up);border-color:var(--up)}
+.hit{color:var(--up);font-weight:600}.miss{color:var(--down);font-weight:600}
+.arts{margin:0;padding:0;list-style:none}.arts li{padding:8px 0;border-top:1px solid var(--line)}
+details summary{cursor:pointer;color:var(--muted)}
+
+.prose img{max-width:100%;height:auto}
+.prose table{margin:12px 0;border-collapse:collapse;font-size:14.5px}
+.prose th,.prose td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:normal}
+.prose code{background:var(--surface);padding:0 4px;border-radius:3px;font-size:.92em}
+.prose pre{background:var(--surface);padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:14px}
+.prose pre code{background:none;padding:0}
+.prose blockquote{border-left:3px solid var(--accent);background:var(--surface);margin:10px 0;padding:6px 14px;color:var(--muted)}
+.prose h2{border-top:1px solid var(--line);padding-top:18px;margin-top:32px}
+.prose hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+</style></head><body>
+<nav class="crumb"><a href="/">N. Aliev</a> / <a href="/nordic-power-lab/">Nordic Power Lab</a></nav>
+<article class="prose">
+<h1 id="nordic-power-lab">Nordic Power Lab</h1>
+<p>Live 24/7 data platform, probabilistic 15-minute imbalance forecasting, and evaluated LLM tooling for the Danish power market (DK1/DK2) built from open data. Every feed is stored with fetch timestamps (as-of vintages), live models run against strong rules in a sealed append-only ledger, and every failure stays in the record.</p>
+<p><strong>Live dashboard:</strong> <strong><a href="https://julymarc.github.io/nordic-power-lab/status/">Status Page</a></strong> <em>(updated every 30 min — live DK1/DK2 forecasts, feed freshness, issuance/scoring counts, zero JS)</em></p>
+<h2 id="core-artifacts">Core Artifacts</h2>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Problem</th>
+<th>Key Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="/nordic-power-lab/nowcast/">Imbalance-price nowcast</a></strong></td>
+<td>Forecast the <code>imbalance − day-ahead</code> distribution 30 min to 3 h ahead in DK1/DK2</td>
+<td>Boosted hurdle model beats simple rules by <strong>0.6–4.9% CRPS</strong> in backtest (<strong>0.2–1.9%</strong> vs linear quantile regression on the same inputs); live mFRR activations reveal running-quarter direction 30–45 min early. Economic value (wind close-out): <strong>v1 withdrawn after accounting audit; corrected pre-registered v2 running live since 16 Nov</strong> (first look 18 Dec).</td>
+</tr>
+<tr>
+<td><strong><a href="/nordic-power-lab/mtu15/">15-minute day-ahead shift</a></strong></td>
+<td>Measure how Danish physical interconnector flows changed as markets moved to 15-min MTU (Mar &amp; Oct 2025)</td>
+<td>Hour-boundary flow share fell <strong>−10.5 pp</strong> (DK1) and <strong>−7.6 pp</strong> (DK2); ENTSO-E day-ahead schedules turned quarter-hourly across all SDAC borders while Viking Link (GB, outside SDAC) stayed hourly (<code>H ≈ 0.99</code>).</td>
+</tr>
+<tr>
+<td><strong><a href="/nordic-power-lab/ai-umm-brief/">REMIT UMM Parser &amp; Verified Brief</a></strong></td>
+<td>Extract outage causes/MW from multilingual REMIT UMMs and generate hallucination-checked daily trader briefs</td>
+<td>Hybrid rules + LLM parser cuts LLM calls by <strong>48%</strong> while recovering TSO/grid constraints (<strong>0.93</strong> LLM recall vs <strong>0.00</strong> structured flags / <strong>0.47</strong> rules, 150-msg gold set). Daily SQL-grounded morning brief runs <strong>24/24 days</strong> with deterministic <code>[F1..F19]</code> numeric verification &amp; mutation testing (~$0.08/day).</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="V3 CRPS skill against three yardsticks" src="fig/hero_yardsticks.png" /></p>
+<p><em>Backtest CRPS skill of the live imbalance model (<code>V3</code>) against three progressively stronger benchmarks per area and horizon (98.3% intervals; live model-vs-rule scores remain sealed until the checkpoints below).</em></p>
+<h2 id="role-based-entry-points">Role-Based Entry Points</h2>
+<ul>
+<li><strong>Data / Platform Engineering:</strong> Two-timestamp DuckDB + Parquet vintage store (Energinet every 10 min, ENTSO-E hourly), strict as-of queries, HTTP 429 pacing, automated freshness/completeness alerting, daily snapshots + weekly off-site backups, zero-JS SVG status page. Start with <strong><a href="/nordic-power-lab/INCIDENTS.html">INCIDENTS.md</a></strong> (5 weeks of real unattended-production incidents) and <strong><a href="/nordic-power-lab/KNOWN_LIMITS.html">KNOWN_LIMITS.md</a></strong>.</li>
+<li><strong>Quant / Power Forecasting:</strong> 15-min probabilistic imbalance nowcast (regime classifier + heteroscedastic magnitude + tail quantiles), as-of feature parity, strong trailing and linear benchmarks, sealed append-only scoring ledger, and live mFRR activation timing. Start with <strong><a href="/nordic-power-lab/nowcast/">nowcast.md</a></strong>, <strong><a href="/nordic-power-lab/mtu15/">mtu15.md</a></strong>, and <strong><a href="/nordic-power-lab/KNOWN_LIMITS.html">KNOWN_LIMITS.md</a></strong>.</li>
+<li><strong>AI Engineering / Tooling:</strong> Hybrid LLM + rules extraction on Nord Pool REMIT UMMs with paired bootstrap evaluation (<code>S / R / L / H</code>, macro-F1 / grid recall / cost / latency trade-offs) plus a production daily morning brief with deterministic numeric citation checking, retry/template fallback, and automated mutation testing. Start with <strong><a href="/nordic-power-lab/ai-umm-brief/">ai-umm-brief.md</a></strong> and <strong><a href="/nordic-power-lab/INCIDENTS.html">INCIDENTS.md</a></strong>.</li>
+</ul>
+<h2 id="live-pipeline-sealed-checkpoints">Live Pipeline &amp; Sealed Checkpoints</h2>
+<ul>
+<li><strong>Cadence:</strong> Energinet polled every 10 min; ENTSO-E hourly; forecasts issued every 15 min across DK1/DK2 (<code>30 min</code>, <code>1 h</code>, <code>3 h</code>); models refit and scored daily into an append-only ledger; verified morning brief generated daily; status page published every 30 min.</li>
+<li><strong>Sealed evaluation dates</strong> (no tuning on live scores before unsealing):</li>
+<li><strong>16 Dec 2026</strong> — Round 1 (<code>M1</code> direction skill, ≥ 28 days live)</li>
+<li><strong>18 Dec 2026</strong> — Round 2/3 descriptive 28-day checkpoint (<code>V3</code>, <code>V3E</code>, <code>F6L</code> vs rules &amp; linear benchmark <code>C3</code>, plus wind close-out value v2.1)</li>
+<li><strong>27 Dec 2026</strong> — Running-quarter mFRR read forward test (28-day window)</li>
+<li><strong>18 Feb 2027</strong> — Primary 90-day live decision (<code>V3</code>, <code>V3E</code>, <code>F6L</code>, value v2.1)</li>
+</ul>
+<h2 id="code">Code</h2>
+<p>This repository contains a clean, self-contained slice of the code (<code>src/</code>, <code>tests/</code>): the data platform (<code>datasets</code>, <code>eds</code>, <code>entsoe</code>, <code>store</code>, <code>checks</code>, <code>cli</code>), the live forecasting pipeline (<code>nowcast</code>, <code>nowcast_model</code>, <code>nowcast_features</code>, <code>nowcast_hurdle</code>, <code>nowcast_v3</code>, plus the shadow-model modules it imports from <code>studies/</code>), the status page (<code>status_page_v2</code>), the AI modules (<code>umm</code>, <code>umm_parse</code>, <code>brief</code>), 105 unit tests, a Dockerfile and the CI workflow. Not included: one-off research scripts and sealed scorers, operational scripts and configuration, the data store, the UMM labelling guide and gold set, and any raw REMIT UMM text.</p>
+<pre><code>pip install -e &quot;.[dev,model,figures]&quot;
+ruff check src tests &amp;&amp; ruff format --check src tests &amp;&amp; pytest -q
+docker build -t nordic-power-lab . &amp;&amp; docker run --rm nordic-power-lab --help
+</code></pre>
+<h2 id="data-attribution">Data &amp; Attribution</h2>
+<ul>
+<li><strong>Source:</strong> Energinet (Energi Data Service), CC BY 4.0.</li>
+<li><strong>ENTSO-E Transparency Platform.</strong></li>
+<li><strong>Source:</strong> Nord Pool REMIT UMM <em>(aggregated metrics and derived research outputs only; no raw messages redistributed; Nord Pool's website is never scraped)</em>.</li>
+</ul>
+</article>
+<footer>Rendered from the public source; the landing lives at <a href="/nordic-power-lab/">/nordic-power-lab/</a>.</footer>
+</body></html>

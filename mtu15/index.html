@@ -1,0 +1,288 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What changed in Danish interconnector flows as markets went to 15 minutes (March and October 2025) &mdash; Nordic Power Lab</title>
+<link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 600;
+font-display:swap;src:url(/fonts/familjen-grotesk-latin.woff2) format("woff2")}
+:root{--ground:oklch(97.5% .004 240);--ink:oklch(20% .01 250);--muted:oklch(48% .01 250);
+--line:oklch(88% .006 250);--surface:oklch(94.5% .005 240);--accent:oklch(47% .19 262);
+--up:#d9622b;--down:#3a6ea5;--deep:#1f4e79;--none:#9e978b;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);--muted:oklch(72% .01 250);
+--line:oklch(32% .01 250);--surface:oklch(21% .01 250);--accent:oklch(72% .13 262);
+--up:#f0844e;--down:#6ca6e0;--deep:#8cc2ff;--none:#706b63}}
+:root[data-theme=dark]{--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);
+--muted:oklch(72% .01 250);--line:oklch(32% .01 250);--surface:oklch(21% .01 250);
+--accent:oklch(72% .13 262);--up:#f0844e;--down:#6ca6e0;--deep:#8cc2ff;--none:#706b63}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.55 "Familjen Grotesk",system-ui,
+-apple-system,"Segoe UI",Roboto,sans-serif;font-kerning:normal;max-width:1080px;margin:0 auto;
+padding:24px 16px 40px}
+nav.crumb{padding-block:0 16px;font-size:15px;color:var(--muted)}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;
+text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+h1{font-size:clamp(24px,3vw,30px);line-height:1.18;font-weight:600;letter-spacing:-.01em;
+margin:0 0 6px}
+h2{font-size:20px;font-weight:600;margin:40px 0 8px;border-top:1px solid var(--line);
+padding-top:20px}
+h3{font-size:15.5px;line-height:1.4;margin:6px 0 8px;font-weight:600}
+p.sub,p.note{color:var(--muted);margin:4px 0 12px;max-width:72ch}p.note{font-size:14.5px}
+.stamp{margin:12px 0 18px;padding:10px 14px;border-left:2px solid var(--accent);
+background:var(--surface);font-size:14.5px;color:var(--muted);max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px 28px}
+figure{margin:0;min-width:0}figure.narrow{max-width:500px}
+figure.track-fig{max-width:720px;margin:0 0 14px}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{font-family:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,
+"DejaVu Sans",sans-serif!important}
+.card{background:var(--surface);border-radius:8px;padding:14px 16px}
+.card p.lead{font-size:17px;font-weight:600;margin:0 0 6px}.card ul{margin:0;padding-left:18px}
+.card li{margin:2px 0}
+details{margin:6px 0 0;font-size:14px}summary{color:var(--muted);cursor:pointer}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:4px 10px 4px 0;border-bottom:1px solid var(--line);text-align:left;
+white-space:nowrap}
+th{color:var(--muted);font-weight:500}.wrap{overflow-x:auto}
+.ms-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 24px;
+margin:8px 0 20px}
+.ms-h{display:flex;flex-direction:column;font-size:14.5px}
+.ms-h span,.ms-s{color:var(--muted);font-size:13.5px}
+.track{height:8px;background:var(--line);border-radius:4px;margin:6px 0 3px;overflow:hidden}
+.fill{height:100%;background:var(--down)}
+.health .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:2px 8px;border-radius:10px;background:var(--surface);
+color:var(--muted)}
+.chip.bad{background:#f6dccd;color:#8a3510;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.bad{
+background:#472213;color:#f5b598}}
+:root[data-theme=dark] .chip.bad{background:#472213;color:#f5b598}
+.keys{margin:0 0 4px;font-size:13.5px;color:var(--muted)}.k{margin-right:12px;white-space:nowrap}
+.k i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;
+vertical-align:-1px}
+.k.line i{height:3px;width:14px;vertical-align:3px;border-radius:0}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);
+font-size:13px}
+
+
+.hero{padding:18px 0 10px}.hero .eyebrow{color:var(--muted);font-size:14px;margin:0}
+.hero h1{margin:4px 0 8px}.tagline{max-width:70ch;margin:0 0 10px}
+.updated{color:var(--muted);font-size:14px;margin:0 0 4px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.pill.ok{color:var(--up);border:1px solid var(--up)}.pill.delayed{color:var(--down);border:1px solid var(--down);background:var(--surface);font-weight:700;letter-spacing:.04em}
+.cadence{color:var(--muted);font-size:13px;margin:0 0 10px}
+.links a{margin-right:10px}
+.score ul{list-style:none;padding:0;margin:8px 0 0}
+.score li{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.score .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);flex:none}
+.score .tag.live-tag{color:var(--up);border-color:var(--up)}
+.hit{color:var(--up);font-weight:600}.miss{color:var(--down);font-weight:600}
+.arts{margin:0;padding:0;list-style:none}.arts li{padding:8px 0;border-top:1px solid var(--line)}
+details summary{cursor:pointer;color:var(--muted)}
+
+.prose img{max-width:100%;height:auto}
+.prose table{margin:12px 0;border-collapse:collapse;font-size:14.5px}
+.prose th,.prose td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:normal}
+.prose code{background:var(--surface);padding:0 4px;border-radius:3px;font-size:.92em}
+.prose pre{background:var(--surface);padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:14px}
+.prose pre code{background:none;padding:0}
+.prose blockquote{border-left:3px solid var(--accent);background:var(--surface);margin:10px 0;padding:6px 14px;color:var(--muted)}
+.prose h2{border-top:1px solid var(--line);padding-top:18px;margin-top:32px}
+.prose hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+</style></head><body>
+<nav class="crumb"><a href="/">N. Aliev</a> / <a href="/nordic-power-lab/">Nordic Power Lab</a></nav>
+<article class="prose">
+<h1 id="what-changed-in-danish-interconnector-flows-as-markets-went-to-15-minutes-march-and-october-2025">What changed in Danish interconnector flows as markets went to 15 minutes (March and October 2025)</h1>
+<p>Descriptive study. Source: Energinet (Energi Data Service, CC BY 4.0) and ENTSO-E Transparency Platform.
+The analysis plan was committed before any outcome statistic was computed; every look and every departure
+from the plan is logged.</p>
+<h2 id="result-in-one-paragraph">Result in one paragraph</h2>
+<p>In DK1 and DK2, the share of 5-minute interconnector flow change that happens within ±10 minutes of the full hour fell
+by <strong>10.5 pp</strong> (54.3% → 43.8%, 90% CI −12.4 to −8.7, 28-day block bootstrap) and <strong>7.6 pp</strong> (42.4% → 34.8%, CI −8.5 to −6.7)
+between May–Sep 2025 and May–Sep 2026, with a step dated 30 Sep/1 Oct 2025 by a changepoint search without
+candidate dates (−9.1 / −6.4 pp over 28 days), when the European day-ahead market (SDAC) moved to 15-minute
+products. DK2 also fell 3 pp at the same calendar date in 2024, so not all of the step is the switch. The size of changes at the hour stayed about the same; changes elsewhere in the hour grew
+(+52% DK1, +31% DK2). Under the pre-registered rules the claim is capped at <em>"possibly a measurement change"</em>, because the
+wind control also moved. Checks run after the main analysis (labelled post-hoc below) point to a market cause:
+the day-ahead schedules themselves (ENTSO-E, an independent non-SCADA source) went from strictly hourly to
+quarter-hourly on every SDAC border in October 2025, the GB cable, which is outside SDAC, stayed hourly in
+both sources, and the wind control moved mostly on negative-price days, which fits (but does not prove) hourly
+curtailment becoming quarter-hourly.</p>
+<p><strong>It is the second of two stages.</strong> The hour-boundary share had already fallen in March 2025, when quarter-hour
+steps first appeared on Danish cables (Nordic mFRR energy activation market, 4 March; 15-minute intraday and
+imbalance prices, 19 March). Its size is hard to state: on 18 Feb 2025 the HVDC ramp on the Nordic cables
+shortened from 20–30 to 10 minutes, and the measure depends on the ramp length (see Limitations). A summer 2023 vs
+2024 placebo moved +2.2 / +1.0 pp, so the share is not drifting down on its own.</p>
+<p><img alt="Timeline of the hour-boundary share with dated market events" src="fig/hero_timeline.png" /></p>
+<p><em>The hour-boundary share H per day (7-day mean), May 2024 – Sep 2026, with the dated market events; open markers are dated from the data only. The brief mid-May 2026 dip in DK1 reflects an outage on Viking Link (GB, outside SDAC, H ≈ 0.99; see Per cable below).</em></p>
+<p><img alt="Flow change by minute of the hour, 2024–2026" src="fig/hero_inside_hour.png" /></p>
+<p><em>Inside the hour: the steps at the full hour stayed about the same size, while quarter-hour ramp slots (:15/:20, :30/:35, :45/:50) grew by +56% in DK1 and +33% in DK2 (the +52% / +31% figures in the text pool all off-boundary 5-minute steps, including the flat :25 and :40 slots). Descriptive.</em></p>
+<h2 id="why-this-question">Why this question</h2>
+<p>Since 2025-10-01 SDAC trades day-ahead in 15-minute products. Nordic HVDC rules require each schedule change to
+ramp within ±5 minutes of an MTU shift (<a href="https://nve.no/media/17543/ramping-restrictions-for-active-power-output-amendment-for-nra-approval.pdf">Nordic LFC ramping methodology, 2024</a>;
+<a href="https://ilr.lu/wp-content/uploads/cadre-legal/ILR-E25-1-A1-LFC_Block_Art_6e1_SOGL_Ramping_Determination.pdf">DE-LU-DK determination, 2025</a>), so hourly schedules put most interconnector movement around the full hour. Quarter-hourly
+schedules should spread it. The direction is expected; the questions are its size in Danish physical flows, its
+timing, and what else moved.</p>
+<p>Close prior work: Böttcher et al. (<a href="https://arxiv.org/abs/2602.09645">arXiv:2602.09645</a>) show hourly components of Continental European grid
+frequency weakening after the same go-live. Svenska kraftnät reports much better Nordic frequency quality in 2025, without
+numbers (<a href="https://www.svk.se/en/about-us/news/news/procurement-of-automatic-frequency-restoration-reserve-afrr-in-q1-2026/">SvK, Dec 2025</a>). We found no per-cable flow analysis for Denmark.</p>
+<h2 id="data-and-method">Data and method</h2>
+<ul>
+<li><strong>Series</strong>: <code>ElectricityProdex5MinRealtime</code> (upscaled SCADA measurements, 5-min), each interconnector separately:
+  DK1 Great Belt, Germany, Netherlands, Great Britain, Norway, Sweden; DK2 Great Belt, Germany, Sweden, Bornholm–SE4.</li>
+<li><strong>Step</strong> = |X(t) − X(t−5 min)| summed over the area's interconnectors.</li>
+<li><strong>H</strong> per delivery day = share of the day's total step size in steps ending at :55, :00, :05, :10
+  (covering ±10 minutes around the hour). No hour pattern gives H = 1/3.</li>
+<li><strong>Windows</strong>: W25 = 2025-05-01..09-30, W26 = 2026-05-01..09-30, Copenhagen delivery days (151 complete days of 153; boundary/incomplete days excluded).
+  The same season in both years; both windows already had 15-min imbalance settlement and 15-min intraday trading
+  (since 2025-03-19). The day-ahead switch is the largest known change between them; Nordic aFRR procurement
+  also changed on 2025-10-01.</li>
+<li><strong>Contrast</strong>: mean H(W26) − mean H(W25), bootstrap over days, 2000 draws, 90% CI. A 28-day block bootstrap
+  (which respects day-to-day correlation) is used for the primary H contrasts (Q2, per-cable); secondary checks
+  (Q3, wind split, T10–T11) use iid-day CIs. Pre-computed minimum detectable
+  effect: 0.9 / 0.7 pp.</li>
+<li><strong>Controls</strong>: wind (onshore + offshore) is the pre-registered negative control: it has no schedule, so a change there
+  signals a measurement change. Thermal production is secondary. In hindsight wind is not a control: its own
+  within-hour pattern follows the market time unit (excess of hour-boundary over other quarter-boundary steps
+  0.2–0.7 in every May–Sep month of 2024 and 2025, 0.0–0.12 in every May–Sep month of 2026).</li>
+<li><strong>Snapshot</strong>: primary results (T1–T5) come from one frozen database snapshot (9 Nov 2026, SHA-256 recorded); later
+  follow-ups (T6–T13) use subsequent database copies.</li>
+</ul>
+<h2 id="results">Results</h2>
+<p><img alt="Monthly H" src="fig/f1_monthly_h.png" /></p>
+<p><strong>Q2, primary.</strong> Both areas fall, with a step between September and October 2025 (DK1 0.54 → 0.45, DK2 0.43 → 0.36).
+Robustness: about the same with medians, without the top 1% of days, with week blocks, without any single cable, or
+without 6 days of frozen telemetry (2 in W25, 4 in W26; −10.6 / −7.7 pp). Shifting the window ±5 minutes keeps the sign but shrinks
+the change to −8.4…−8.9 (DK1) and −5.7…−6.8 pp (DK2). Thermal production (secondary) fell −2.7 / −3.2 pp, with the drop occurring in spring 2026 (alongside the wind shift) rather than at the October 2025 switch.</p>
+<p><strong>The share fell because quarter-hour steps grew, not because hour steps shrank.</strong> Mean daily step mass at the
+hour boundary: DK1 27 772 → 27 505 MW (CI includes 0), DK2 −6%. Off-boundary mass: DK1 +52%, DK2 +31% (post-hoc, T4).
+Quarter-hour steps existed before (15-min intraday and imbalance since 2023–2025).</p>
+<p><img alt="Per cable" src="fig/f3_per_cable.png" /></p>
+<p><strong>Per cable.</strong> Six of seven SDAC connections fell by 5.8–20.5 pp; Konti-Skan (DK1–Sweden) fell until it returned
+to hourly schedules during June 2026 (fully hourly from July; −4.7 pp over the window, CI includes 0). The Great Britain cable
+(Viking Link), outside SDAC, stayed at H ≈ 0.99 (−0.3 pp, CI includes 0), which argues against a dataset-wide processing change
+(post-hoc control). Because Viking Link carries high hourly-step mass when online (139/140 valid days of 151 across the windows), its two-week outage in mid-May 2026 caused the sharp temporary dip in aggregate DK1 H (to ~30% on the timeline above) and contributes a small compositional effect to the overall W26−W25 difference.
+The DK1–Sweden cable becomes hourly-like again from June/July 2026 (monthly schedule hour-share 0.34 in May → 0.49 in June → hourly from July; monthly flow H 0.33 in May → 0.62 in July). Its
+day-ahead schedule is hourly again too (below), so this is a schedule change, not a sensor one; why the
+border went back to hourly is not established (the protocol lists Konti-Skan QPRE — Quarterly Polarity Reversal Elimination — as a candidate). It coincides
+with DK1's partial rebound in late summer.</p>
+<p><img alt="Schedules" src="fig/f8_schedules.png" /></p>
+<p><strong>Schedules, an independent source (post-hoc, T6).</strong> ENTSO-E day-ahead scheduled exchanges per border: the share of
+quarter-to-quarter schedule change that happens at the full hour is hourly until September 2025 (most borders are
+published at hourly resolution then, so this is by construction), and 0.25–0.60 on every SDAC border from October
+2025, except DK1–Sweden, which returns toward hourly in June and is fully hourly from July 2026. GB stays hourly throughout. After the switch,
+day-ahead schedule changes explain 19–71% of the off-hour quarter-boundary flow changes, depending on the cable. A SCADA
+measurement change cannot produce this, so a measurement artefact is an unlikely explanation, although the
+pre-registered cap stays.</p>
+<p><img alt="Wind control" src="fig/f4_wind_control.png" /></p>
+<p><strong>The wind control moved</strong>: −4.1 pp in DK1 and −3.9 pp in DK2, CI excluding 0. That triggers the pre-registered cap
+(and, as noted above, wind turned out not to be a valid control).
+Post-hoc splits (T2–T4) show the shift sits on days with at least one non-positive day-ahead price (hourly mean ≤ 0; days with only individual negative quarters fall in "other days"; DK1 41% → 33%),
+while on other days it is −0.9 / −1.7 pp. About 1.6 of DK1's 4.1 pp comes only from fewer such days (71 → 33). Ordinary-day changes
+still exclude 0. Wind lost hour-boundary step mass (−21% / −33%) and also lost 16% of off-boundary mass in DK2 (flat in DK1), the reverse of added
+measurement noise. The most likely reading is that wind is not a clean
+control: it is curtailed at negative prices, and curtailment followed hourly prices before October 2025. This is an
+inference, not a verified mechanism; the interconnector decline is the same on ordinary days (−9.4 / −7.4 pp).</p>
+<p><strong>Q1, day-ahead price shape.</strong> After the switch almost no hour has four equal quarter prices (at most 2% of hours in any
+week). The median within-hour price range is 7–22 EUR/MWh by month. Prices inside an hour show a strong saw-tooth on
+ramps: in the 17:00 hour the four DK1 quarters average −21, −6, +7, +20 EUR/MWh against the hourly mean (all
+seasons pooled), almost identical to Germany.</p>
+<p><img alt="Quarter shape" src="fig/f7_q1_quarter_shape.png" /></p>
+<p><strong>Q3, value of 15-min resolution for aggregate wind.</strong> If Danish wind had been scheduled at its hourly average
+instead of its realised 15-min profile, and settled the difference at the imbalance price, it would have earned
+0.22 EUR/MWh less in DK1 (CI 0.16–0.29) and 0.60 EUR/MWh less in DK2 (CI 0.47–0.73), May–Sep 2026. This is an upper
+bound (perfect foresight of the 15-min profile, price taker). The DK1 interval overlaps the pre-registered yardstick,
+Nord Pool's trading fees (0.055–0.23 EUR/MWh), so it is not distinguishable from immaterial; DK2 is above it.</p>
+<p><img alt="Q3" src="fig/f5_q3_cost.png" /></p>
+<p><strong>Q4, context.</strong> Day-ahead prices were much higher and more volatile in W26 than in W25 (monthly means about
+100–140 vs 57–83 EUR/MWh), see the context figure below. Flows could respond to that too; the
+October 2025 timing argues against it as the main cause, but it is not ruled out.</p>
+<p><img alt="Context" src="fig/f6_q4_context.png" /></p>
+<h2 id="follow-up-checks-after-the-audit-pre-registered-15-nov-2026">Follow-up checks after the audit (pre-registered, 15 Nov 2026)</h2>
+<ul>
+<li><strong>Measurement (T11).</strong> The 5-minute series used here equals the 1-minute PowerSystemRightNow value at the same
+  minute (correlation 0.99), and the hour-boundary share computed from the 1-minute data differs by 0.2 pp
+  (daily correlation 0.98 / 0.94). Live values are rarely revised. The 1-minute data start on 30 Sep 2025, so this
+  confirms the measurement after the switch, not before it.</li>
+<li><strong>A measure that ignores ramp length (T12).</strong> The share of 5-minute flow change at :20, :30, :35, :45 (positions
+  an hourly ramp never reaches) rose at every candidate date, but also at the 18 Feb 2025 ramp change itself
+  (+6.2 / +3.3 pp), so it is not fully ramp-proof in practice. On other HVDC cables (ENTSO-E 15-minute flows;
+  descriptive point estimates only, as 28-day windows are too short for 7-day block CIs),
+  the share of change into the :30 quarter rose at the day-ahead switch on NorNed (+7.8 pp) but not on NordLink;
+  cables outside SDAC (North Sea Link, BritNed) did not rise. NorNed also rose at the 15-minute intraday start
+  (19 Mar 2025, +11.5 pp). Pre-registered reading: partial replication.</li>
+<li><strong>Which market made the March steps (T13).</strong> Not identifiable: ENTSO-E total schedules stayed hourly on all
+  Danish HVDC borders until mid-April 2025. Off-hour flow changes correlate with mFRR energy activations
+  (0.36 in DK1, descriptive only).</li>
+</ul>
+<h2 id="what-the-pre-registration-said-and-how-it-scored">What the pre-registration said, and how it scored</h2>
+<table>
+<thead>
+<tr>
+<th>Expected before the run</th>
+<th>Prob.</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H lower in W26, DK1 / DK2</td>
+<td>0.65 / 0.60</td>
+<td>yes / yes</td>
+</tr>
+<tr>
+<td>CI below 0 in both areas</td>
+<td>0.40</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Wind control CI excludes 0</td>
+<td>0.15</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Visible step at 2025-10</td>
+<td>0.35</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>Expected size 0.5–3 pp; observed 7.6–10.5 pp. Mean Brier score 0.36: we underrated both the change and the
+control moving.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>Descriptive, one season per regime. No causal claim about the day-ahead MTU alone: aFRR and balancing rules
+  also changed.</li>
+<li>The ±10-minute window reflects the ramping rule; a rule change in the ramp window would move H too. This
+  happened: the HVDC ramp shortened from 20–30 to 10 minutes on 18 Feb 2025 (Nordic cables) and 19 Mar 2025
+  (Kontek), so comparisons across those dates depend on the window (−13/−17 pp with ±10 min, −2 pp with ±5 min,
+  −15/−16 pp with ±15 min). A measure built to ignore ramp length still moved at the ramp change (T12).</li>
+<li>H is computed on gross per-cable movement; on the net area exchange the 2025→2026 change is −5.6 / −3.8 pp.</li>
+<li>Imbalance prices (post-hoc T10, no Benjamini–Hochberg multiple-testing adjustment): no trace in aFRR at the hour boundary (within routine variation); in DK2
+  only, the excess of &gt;100 EUR/MWh deviations in the first quarter of the hour disappeared at the switch (−6 pp,
+  outside all placebo dates; one of about ten secondary looks).</li>
+<li>SCADA data are upscaled measurements and "errors will generally not be corrected" (Energinet). A refetch of one
+  week per window matched the snapshot exactly (T5).</li>
+<li>DK1–Germany is an AC connection; its flow follows physics, not HVDC ramps.</li>
+<li>The wind control was mis-specified: wind responds to negative prices, which the design already allowed for.</li>
+<li>Great Belt is in both areas, so DK1 and DK2 are not independent replications.</li>
+<li>The DK2 list double counts Bornholm–SE4, which EDS includes in DK2→Sweden; without it the result is unchanged
+  (−7.6 pp). Other small departures are logged.</li>
+<li>Post-hoc checks (T2–T6) were not pre-registered; they inform interpretation and do not lift the cap.</li>
+</ul>
+<h2 id="for-a-trader">For a trader</h2>
+<p>Interconnector schedules on SDAC borders now move at every quarter-hour, except DK1–Sweden, which went back to
+hourly in July 2026. Quarter-hour flow ramps are part of the Danish intraday and imbalance picture, and the
+saw-tooth in day-ahead quarter prices is the market side of the same change. This study is the measurement layer for
+the <a href="/nordic-power-lab/nowcast/">imbalance nowcast</a>.</p>
+<h2 id="independent-audit-15-nov-2026">Independent audit (15 Nov 2026)</h2>
+<p>A second model (Claude Fable 5.2, high reasoning) re-checked the study from the data with independent code.
+Every headline number reproduced exactly, and the October 2025 step survived every hostile check. This
+version adopts its corrections: the two-stage framing, block-bootstrap intervals, the ramp-length caveat, and
+dropping the "exactly 1.00" and wind-control readings.</p>
+<p><em>Source: Energinet (Energi Data Service), CC BY 4.0; ENTSO-E Transparency Platform.</em></p>
+</article>
+<footer>Rendered from the public source; the landing lives at <a href="/nordic-power-lab/">/nordic-power-lab/</a>.</footer>
+</body></html>

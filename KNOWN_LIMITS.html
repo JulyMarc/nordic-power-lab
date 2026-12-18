@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Known Limits &amp; Failed Experiments &mdash; Nordic Power Lab</title>
+<link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 600;
+font-display:swap;src:url(/fonts/familjen-grotesk-latin.woff2) format("woff2")}
+:root{--ground:oklch(97.5% .004 240);--ink:oklch(20% .01 250);--muted:oklch(48% .01 250);
+--line:oklch(88% .006 250);--surface:oklch(94.5% .005 240);--accent:oklch(47% .19 262);
+--up:#d9622b;--down:#3a6ea5;--deep:#1f4e79;--none:#9e978b;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);--muted:oklch(72% .01 250);
+--line:oklch(32% .01 250);--surface:oklch(21% .01 250);--accent:oklch(72% .13 262);
+--up:#f0844e;--down:#6ca6e0;--deep:#8cc2ff;--none:#706b63}}
+:root[data-theme=dark]{--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);
+--muted:oklch(72% .01 250);--line:oklch(32% .01 250);--surface:oklch(21% .01 250);
+--accent:oklch(72% .13 262);--up:#f0844e;--down:#6ca6e0;--deep:#8cc2ff;--none:#706b63}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.55 "Familjen Grotesk",system-ui,
+-apple-system,"Segoe UI",Roboto,sans-serif;font-kerning:normal;max-width:1080px;margin:0 auto;
+padding:24px 16px 40px}
+nav.crumb{padding-block:0 16px;font-size:15px;color:var(--muted)}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;
+text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+h1{font-size:clamp(24px,3vw,30px);line-height:1.18;font-weight:600;letter-spacing:-.01em;
+margin:0 0 6px}
+h2{font-size:20px;font-weight:600;margin:40px 0 8px;border-top:1px solid var(--line);
+padding-top:20px}
+h3{font-size:15.5px;line-height:1.4;margin:6px 0 8px;font-weight:600}
+p.sub,p.note{color:var(--muted);margin:4px 0 12px;max-width:72ch}p.note{font-size:14.5px}
+.stamp{margin:12px 0 18px;padding:10px 14px;border-left:2px solid var(--accent);
+background:var(--surface);font-size:14.5px;color:var(--muted);max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px 28px}
+figure{margin:0;min-width:0}figure.narrow{max-width:500px}
+figure.track-fig{max-width:720px;margin:0 0 14px}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{font-family:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,
+"DejaVu Sans",sans-serif!important}
+.card{background:var(--surface);border-radius:8px;padding:14px 16px}
+.card p.lead{font-size:17px;font-weight:600;margin:0 0 6px}.card ul{margin:0;padding-left:18px}
+.card li{margin:2px 0}
+details{margin:6px 0 0;font-size:14px}summary{color:var(--muted);cursor:pointer}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:4px 10px 4px 0;border-bottom:1px solid var(--line);text-align:left;
+white-space:nowrap}
+th{color:var(--muted);font-weight:500}.wrap{overflow-x:auto}
+.ms-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 24px;
+margin:8px 0 20px}
+.ms-h{display:flex;flex-direction:column;font-size:14.5px}
+.ms-h span,.ms-s{color:var(--muted);font-size:13.5px}
+.track{height:8px;background:var(--line);border-radius:4px;margin:6px 0 3px;overflow:hidden}
+.fill{height:100%;background:var(--down)}
+.health .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:2px 8px;border-radius:10px;background:var(--surface);
+color:var(--muted)}
+.chip.bad{background:#f6dccd;color:#8a3510;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.bad{
+background:#472213;color:#f5b598}}
+:root[data-theme=dark] .chip.bad{background:#472213;color:#f5b598}
+.keys{margin:0 0 4px;font-size:13.5px;color:var(--muted)}.k{margin-right:12px;white-space:nowrap}
+.k i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;
+vertical-align:-1px}
+.k.line i{height:3px;width:14px;vertical-align:3px;border-radius:0}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);
+font-size:13px}
+
+
+.hero{padding:18px 0 10px}.hero .eyebrow{color:var(--muted);font-size:14px;margin:0}
+.hero h1{margin:4px 0 8px}.tagline{max-width:70ch;margin:0 0 10px}
+.updated{color:var(--muted);font-size:14px;margin:0 0 4px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.pill.ok{color:var(--up);border:1px solid var(--up)}.pill.delayed{color:var(--down);border:1px solid var(--down);background:var(--surface);font-weight:700;letter-spacing:.04em}
+.cadence{color:var(--muted);font-size:13px;margin:0 0 10px}
+.links a{margin-right:10px}
+.score ul{list-style:none;padding:0;margin:8px 0 0}
+.score li{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.score .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);flex:none}
+.score .tag.live-tag{color:var(--up);border-color:var(--up)}
+.hit{color:var(--up);font-weight:600}.miss{color:var(--down);font-weight:600}
+.arts{margin:0;padding:0;list-style:none}.arts li{padding:8px 0;border-top:1px solid var(--line)}
+details summary{cursor:pointer;color:var(--muted)}
+
+.prose img{max-width:100%;height:auto}
+.prose table{margin:12px 0;border-collapse:collapse;font-size:14.5px}
+.prose th,.prose td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:normal}
+.prose code{background:var(--surface);padding:0 4px;border-radius:3px;font-size:.92em}
+.prose pre{background:var(--surface);padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:14px}
+.prose pre code{background:none;padding:0}
+.prose blockquote{border-left:3px solid var(--accent);background:var(--surface);margin:10px 0;padding:6px 14px;color:var(--muted)}
+.prose h2{border-top:1px solid var(--line);padding-top:18px;margin-top:32px}
+.prose hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+</style></head><body>
+<nav class="crumb"><a href="/">N. Aliev</a> / <a href="/nordic-power-lab/">Nordic Power Lab</a></nav>
+<article class="prose">
+<h1 id="known-limits-failed-experiments">Known Limits &amp; Failed Experiments</h1>
+<p>What this project <strong>cannot</strong> claim, where the open data and current models fall short, and what was tried and failed.</p>
+<hr />
+<h2 id="1-market-data-limits">1. Market &amp; Data Limits</h2>
+<ul>
+<li><strong>No open SIDC continuous intraday order book.</strong> Continuous intraday prices, bid-ask spreads, and order-book depth are not openly licensed (Nord Pool's website is never scraped). The wind close-out value study (<code>v2 / v2.1</code>) uses the target quarter's <strong>day-ahead price as a close-out proxy</strong> — introducing a bias of unknown sign for selective policies and policy differences. No annual EUR P&amp;L or break-even claim is made.</li>
+<li><strong>High preliminary revision rate in eSett imbalance prices.</strong> Live polling over 14.75 days (~1,416 quarters per area) measured that <strong>96.7–96.8%</strong> of DK1/DK2 eSett imbalance prices are revised after initial publication: only <strong>50.4%</strong> are final by <code>L = 75 min</code> (99.1% by <code>L = 150 min</code>). In Finland, 42.9% revise (56.2% final at <code>L = 150 min</code>). Forward evaluation therefore scores targets only once they are ≥ 7 days old (latest settled price), while live features respect measured Energinet publication lags (<code>75 min</code> for prices, <code>15 min</code> for real-time telemetry).</li>
+<li><strong>No fetch timestamps before 7 Nov 2026.</strong> Historical backtests (Mar–Oct 2026) use final values shifted by measured availability lags rather than true historical snapshots. Consequently, intraday forecast revisions (<code>ForecastCurrent − ForecastDayAhead</code>) are <strong>not</strong> backtested on pre-November history (where columns contain overwritten final values); they require accumulating live vintages first.</li>
+<li><strong>Nordic balance-responsibility rules.</strong> Deliberately leaving a known imbalance open may conflict with BRP balance obligations under Energinet's rules. The wind close-out study is a stylized economic benchmark, not a live trading strategy.</li>
+<li><strong>Short post-regime history.</strong> 15-minute SDAC day-ahead trading began 1 Oct 2025, and Energinet's dominant-direction imbalance rule changed 4 Mar 2026. Training data cover less than one full annual cycle under current market rules; winter volatility and extreme cold snaps may behave differently from the Mar–Oct 2026 backtest window.</li>
+</ul>
+<h2 id="2-statistical-power-live-horizon">2. Statistical Power &amp; Live Horizon</h2>
+<ul>
+<li><strong>28-day checkpoint vs 90-day live decision.</strong> Backtest day-block bootstrap minimum detectable effects (MDE, 80% power) for CRPS are <strong>2.2–4.1%</strong> at 28 days and <strong>1.2–2.3%</strong> at 90 days.</li>
+<li><strong>Margins against the strongest baseline (<code>C3</code> linear quantile regression).</strong> At 1 h and 3 h horizons, <code>V3</code>'s backtest edge over <code>C3</code> is <strong>0.2–0.7%</strong> — below even the 90-day MDE. A <code>"not shown"</code> live outcome in those cells is expected and stated in advance.</li>
+<li><strong>Economic value variance.</strong> In the corrected wind close-out backtest, roughly half of total value came from the top 5 days (54% DK1, 48% DK2). The 90-day MDE for policy differences is ~5–8 EUR/MWh; the live v2.1 value test is registered to prevent post-hoc money claims, not because statistical separation over simple rules is likely in 90 days.</li>
+<li><strong>Single-seed noise.</strong> Single-seed refits of <code>V3</code> move CRPS by ±0.1–0.3%; backtest differences of that magnitude are noise.</li>
+</ul>
+<h2 id="3-model-evaluation-weak-spots">3. Model &amp; Evaluation Weak Spots</h2>
+<ul>
+<li><strong>Upper-tail (<code>q99</code>) weakness in frozen <code>V3</code>.</strong> <code>V3</code> loses <strong>0–11%</strong> on <code>pinball_q99</code> compared with simple rules (and underperforms linear <code>V1</code> on <code>q99</code>). Root cause diagnosed in audit: fitting a positive-shape GPD (<code>xi &gt; 0</code>) to standardized <code>log|gap|</code> residuals generates a super-heavy log-Pareto tail, and evaluating scale predictions in-sample skews interval calibration (~89% empirical coverage on typical days for an 80% band). Frozen <code>V3</code> remains untouched during its live test; the fix is queued for the next-generation candidate (<code>V4</code>).</li>
+<li><strong>Horizon-specific overfitting at 3 h.</strong> On <code>h = 180 min</code>, <code>V3</code> (32 features) slightly underperforms a 19-feature version (<code>V2</code>) because 15-minute real-time wind/flow errors decay within an hour and act as noise 3 hours ahead.</li>
+<li><strong>REMIT UMM gold-set caveat.</strong> The 150-message UMM evaluation used dual-LLM gold labels (<code>Sonnet</code> + <code>Opus</code>) and an LLM extractor (<code>Haiku</code>); a manual human audit of 30 agreed labels is pending (<a href="/nordic-power-lab/ai-umm-brief/">ai-umm-brief.md</a>).</li>
+</ul>
+<h2 id="4-what-failed-kept-in-the-record">4. What Failed (Kept in the Record)</h2>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Result</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Round 1 linear model (<code>M1</code>) on MAE</strong></td>
+<td>Worse than predicting <code>gap = 0</code> in all 4 cells by <strong>0.35–0.60 EUR/MWh</strong>.</td>
+<td>Point mass at zero (24% DK1, 35% DK2) rewards zero predictions under MAE; value lives in the full predictive distribution (CRPS).</td>
+</tr>
+<tr>
+<td><strong>GRU sequence neural net (<code>V4</code>, GPU)</strong></td>
+<td><strong>−3.9%</strong> worse CRPS than <code>V3</code> on average (3 seeds), despite a better 99% tail.</td>
+<td>On &lt; 1 year of 15-min tabular/real-time power data, sequence nets overfit relative to gradient-boosted trees.</td>
+</tr>
+<tr>
+<td><strong>NGBoost (Student-t)</strong></td>
+<td>Numerical blow-up (<code>df &lt; 1</code>, infinite tails up to <code>\|q\| ~ 1e27</code> in 13 of 48 month-cells), sinking both pre-registered combiners that included it.</td>
+<td>Parametric tail heads without strict stability guards fail catastrophically on power imbalance distributions (tail index 1.8–2.5).</td>
+</tr>
+<tr>
+<td><strong>7 other model families &amp; residual post-processing</strong></td>
+<td>Markov regime, persistence distribution, aFRR-volume route, Student-t regression, kNN analogues, quantile random forest (−1.1%), and residual recalibration/error-stacking (−0.4% to −2.2%) all failed to beat <code>V3</code>.</td>
+<td><code>V3</code>'s error autocorrelation at the 75-min price lag is only <strong>0.04</strong>; little predictable signal remains in residuals.</td>
+</tr>
+<tr>
+<td><strong>Naive external-factor screen (<code>F7</code>)</strong></td>
+<td>Unfiltered REMIT UMM counts / Hawkes intensity (no area, MW, or active event-window filter), weather-model disagreement, wind ramps, storms, neighbour imbalances, lightning, holidays/DST, geomagnetic Kp, and World Cup matches all showed <strong>no gain</strong> on <code>P(\|gap\| &gt; 100)</code>.</td>
+<td>Raw message counts dilute genuine large outages; further gains require fresher physical feeds (like <code>mFRR</code> activations) or structured active-MW outage features.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Source: Energinet (Energi Data Service), CC BY 4.0; ENTSO-E Transparency Platform; Nord Pool REMIT UMM (aggregated metrics only; no raw messages redistributed).</em></p>
+</article>
+<footer>Rendered from the public source; the landing lives at <a href="/nordic-power-lab/">/nordic-power-lab/</a>.</footer>
+</body></html>

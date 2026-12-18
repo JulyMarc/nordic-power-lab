@@ -1,0 +1,371 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forecasting the Danish imbalance price 30 minutes to 3 hours ahead &mdash; Nordic Power Lab</title>
+<link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 600;
+font-display:swap;src:url(/fonts/familjen-grotesk-latin.woff2) format("woff2")}
+:root{--ground:oklch(97.5% .004 240);--ink:oklch(20% .01 250);--muted:oklch(48% .01 250);
+--line:oklch(88% .006 250);--surface:oklch(94.5% .005 240);--accent:oklch(47% .19 262);
+--up:#d9622b;--down:#3a6ea5;--deep:#1f4e79;--none:#9e978b;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);--muted:oklch(72% .01 250);
+--line:oklch(32% .01 250);--surface:oklch(21% .01 250);--accent:oklch(72% .13 262);
+--up:#f0844e;--down:#6ca6e0;--deep:#8cc2ff;--none:#706b63}}
+:root[data-theme=dark]{--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);
+--muted:oklch(72% .01 250);--line:oklch(32% .01 250);--surface:oklch(21% .01 250);
+--accent:oklch(72% .13 262);--up:#f0844e;--down:#6ca6e0;--deep:#8cc2ff;--none:#706b63}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.55 "Familjen Grotesk",system-ui,
+-apple-system,"Segoe UI",Roboto,sans-serif;font-kerning:normal;max-width:1080px;margin:0 auto;
+padding:24px 16px 40px}
+nav.crumb{padding-block:0 16px;font-size:15px;color:var(--muted)}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;
+text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+h1{font-size:clamp(24px,3vw,30px);line-height:1.18;font-weight:600;letter-spacing:-.01em;
+margin:0 0 6px}
+h2{font-size:20px;font-weight:600;margin:40px 0 8px;border-top:1px solid var(--line);
+padding-top:20px}
+h3{font-size:15.5px;line-height:1.4;margin:6px 0 8px;font-weight:600}
+p.sub,p.note{color:var(--muted);margin:4px 0 12px;max-width:72ch}p.note{font-size:14.5px}
+.stamp{margin:12px 0 18px;padding:10px 14px;border-left:2px solid var(--accent);
+background:var(--surface);font-size:14.5px;color:var(--muted);max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px 28px}
+figure{margin:0;min-width:0}figure.narrow{max-width:500px}
+figure.track-fig{max-width:720px;margin:0 0 14px}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{font-family:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,
+"DejaVu Sans",sans-serif!important}
+.card{background:var(--surface);border-radius:8px;padding:14px 16px}
+.card p.lead{font-size:17px;font-weight:600;margin:0 0 6px}.card ul{margin:0;padding-left:18px}
+.card li{margin:2px 0}
+details{margin:6px 0 0;font-size:14px}summary{color:var(--muted);cursor:pointer}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:4px 10px 4px 0;border-bottom:1px solid var(--line);text-align:left;
+white-space:nowrap}
+th{color:var(--muted);font-weight:500}.wrap{overflow-x:auto}
+.ms-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 24px;
+margin:8px 0 20px}
+.ms-h{display:flex;flex-direction:column;font-size:14.5px}
+.ms-h span,.ms-s{color:var(--muted);font-size:13.5px}
+.track{height:8px;background:var(--line);border-radius:4px;margin:6px 0 3px;overflow:hidden}
+.fill{height:100%;background:var(--down)}
+.health .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:2px 8px;border-radius:10px;background:var(--surface);
+color:var(--muted)}
+.chip.bad{background:#f6dccd;color:#8a3510;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.bad{
+background:#472213;color:#f5b598}}
+:root[data-theme=dark] .chip.bad{background:#472213;color:#f5b598}
+.keys{margin:0 0 4px;font-size:13.5px;color:var(--muted)}.k{margin-right:12px;white-space:nowrap}
+.k i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;
+vertical-align:-1px}
+.k.line i{height:3px;width:14px;vertical-align:3px;border-radius:0}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);
+font-size:13px}
+
+
+.hero{padding:18px 0 10px}.hero .eyebrow{color:var(--muted);font-size:14px;margin:0}
+.hero h1{margin:4px 0 8px}.tagline{max-width:70ch;margin:0 0 10px}
+.updated{color:var(--muted);font-size:14px;margin:0 0 4px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.pill.ok{color:var(--up);border:1px solid var(--up)}.pill.delayed{color:var(--down);border:1px solid var(--down);background:var(--surface);font-weight:700;letter-spacing:.04em}
+.cadence{color:var(--muted);font-size:13px;margin:0 0 10px}
+.links a{margin-right:10px}
+.score ul{list-style:none;padding:0;margin:8px 0 0}
+.score li{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.score .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);flex:none}
+.score .tag.live-tag{color:var(--up);border-color:var(--up)}
+.hit{color:var(--up);font-weight:600}.miss{color:var(--down);font-weight:600}
+.arts{margin:0;padding:0;list-style:none}.arts li{padding:8px 0;border-top:1px solid var(--line)}
+details summary{cursor:pointer;color:var(--muted)}
+
+.prose img{max-width:100%;height:auto}
+.prose table{margin:12px 0;border-collapse:collapse;font-size:14.5px}
+.prose th,.prose td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:normal}
+.prose code{background:var(--surface);padding:0 4px;border-radius:3px;font-size:.92em}
+.prose pre{background:var(--surface);padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:14px}
+.prose pre code{background:none;padding:0}
+.prose blockquote{border-left:3px solid var(--accent);background:var(--surface);margin:10px 0;padding:6px 14px;color:var(--muted)}
+.prose h2{border-top:1px solid var(--line);padding-top:18px;margin-top:32px}
+.prose hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+</style></head><body>
+<nav class="crumb"><a href="/">N. Aliev</a> / <a href="/nordic-power-lab/">Nordic Power Lab</a></nav>
+<article class="prose">
+<h1 id="forecasting-the-danish-imbalance-price-30-minutes-to-3-hours-ahead">Forecasting the Danish imbalance price 30 minutes to 3 hours ahead</h1>
+<p><em>Status Dec 2026 (revised after an independent audit, see the end). Backtest done; the selected model (<code>V3</code>) has run live since 13 Nov alongside shadow ensembles (<code>V3E</code>), an mFRR-enhanced variant (<code>F6L</code>, since 15 Nov), simple rules, and — since amendment A5 (16 Nov, before any look) — a linear quantile regression on the same inputs. Live model-vs-rule scores stay sealed until fixed dates (below).</em></p>
+<h2 id="the-question">The question</h2>
+<ul>
+<li>For each 15-minute quarter in DK1 and DK2: what is the gap between the imbalance price and the day-ahead
+  price, 30 min, 1 h and 3 h before the quarter starts?</li>
+<li>Why it matters: a balance-responsible party that is long or short at gate closure settles the difference at
+  the imbalance price. The gap is the cost (or gain) of leaving a position open instead of closing it.</li>
+<li>Forecast a full distribution, not one number: probability of down / no / up regulation, plus 21 quantiles
+  of the gap.</li>
+</ul>
+<h2 id="what-makes-it-hard">What makes it hard</h2>
+<ul>
+<li><strong>A point mass at zero.</strong> If no mFRR activation dominates the quarter, the imbalance price equals the
+  day-ahead price (Energinet's rule): 24% of 2026 quarters in DK1, 35% in DK2.</li>
+<li><strong>A heavy tail.</strong> Tail index 1.8–2.5: gaps of several hundred EUR/MWh are routine. In 5 Mar – 31 Oct 2026,
+  61 days in DK1 and 105 in DK2 had at least one quarter above 500 EUR/MWh.</li>
+<li><strong>The latest information is old.</strong> The imbalance price appears 45 min after the quarter (median). Over 8 days
+  of live polling, 7% of quarters were published later than 75 min (source delays on 12–14 Nov, up to 4 h 20 min).
+  At issue time the newest usable gap is the quarter that started 75 min
+  earlier. Its correlation with the target falls from 0.40/0.60 (15 min, DK1/DK2) to 0.07/0.15 (75 min).</li>
+<li><strong>Two structural breaks.</strong> 15-minute day-ahead products from 1 Oct 2025; a new rule for the imbalance
+  direction on 4 Mar 2026. Results are reported from 5 Mar 2026.</li>
+</ul>
+<h2 id="inputs-only-what-was-public-at-issue-time">Inputs (only what was public at issue time)</h2>
+<ul>
+<li>Recent gaps and their price components (aFRR and mFRR prices of the last known quarter).</li>
+<li>Real-time system state with a measured 15-min lag: 1-minute aFRR activation in both areas over the last
+  hour, realised wind and solar minus the day-ahead forecast, realised interconnector flows minus the
+  day-ahead schedule.</li>
+<li>Target quarter: day-ahead price and its ramp inside the hour, position in the hour, hour of day, weekend.</li>
+<li>History before 7 Nov 2026 has no fetch times: the backtest uses final values with fixed availability lags
+  (75 min for prices, 15 min for real-time data), measured on live polling. Fetch times are stored from 7 Nov on.</li>
+</ul>
+<h2 id="how-it-is-tested">How it is tested</h2>
+<ul>
+<li><strong>Walk-forward.</strong> Each month is forecast by models trained on data from Oct 2025 up to the day before that
+  month; refit monthly with an expanding window.</li>
+<li><strong>Simple rules scored the same way.</strong> "Gap = 0"; the training distribution; "gap = last known gap"; the
+  distribution by quarter position and day-ahead ramp; the distribution by the current aFRR activation.
+  A model has to beat the best of these in each cell. A stronger yardstick is a <em>model</em>, not a rule: a linear
+  quantile regression on V3's own inputs (added after the backtest, see the table).</li>
+<li><strong>Scores.</strong> CRPS (whole distribution, approximated by the quantile score on 21 levels) is primary; direction log loss, mean absolute error, the 1% and 99%
+  quantile losses and P(|gap| &gt; 100) are reported.</li>
+<li><strong>Uncertainty.</strong> Day-block bootstrap; Bonferroni over the six area × horizon cells.</li>
+<li><strong>Written down first.</strong> Each model and score was committed before its first run; every run is logged,
+  including failures, and every departure from the plan is recorded with its reason.</li>
+</ul>
+<h2 id="round-1-a-linear-model-fails-its-claim">Round 1: a linear model fails its claim</h2>
+<ul>
+<li>Pre-registered claim: a linear quantile model beats "gap = 0" on mean absolute error, 1 h and 3 h ahead.</li>
+<li>Result: worse in all four cells, by 0.35–0.60 EUR/MWh.</li>
+<li>Slightly better on direction (about 1%) and on the low end of the range (6–11%). These were secondary
+  scores, so they are not claimed.</li>
+<li>Lesson: the mean absolute error rewards predicting zero; the useful information is in the shape of the
+  distribution.</li>
+</ul>
+<h2 id="round-2-a-three-part-model-that-follows-the-price-rule-v3">Round 2: a three-part model that follows the price rule (V3)</h2>
+<ul>
+<li><strong>Part 1, regime.</strong> Gradient-boosted classifier: P(down), P(none), P(up).</li>
+<li><strong>Part 2, size given the regime.</strong> Log of |gap| with a boosted location model and a boosted scale model
+  trained on out-of-fold residuals.</li>
+<li><strong>Part 3, tail.</strong> Empirical residuals up to their 95% quantile, a generalized Pareto distribution above.</li>
+<li>The three parts combine into a mixture, read off at 21 quantiles.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Ahead</th>
+<th>CRPS vs best simple rule</th>
+<th>CRPS vs trailing-window rule (audit)</th>
+<th>CRPS vs linear model, same inputs</th>
+<th>Mean absolute error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DK1</td>
+<td>30 min</td>
+<td><strong>4.9% better</strong></td>
+<td><strong>3.5% better</strong></td>
+<td><strong>1.8% better</strong></td>
+<td><strong>2.7% better</strong></td>
+</tr>
+<tr>
+<td>DK1</td>
+<td>1 h</td>
+<td><strong>2.7% better</strong></td>
+<td><strong>2.1% better</strong></td>
+<td><strong>0.7% better</strong></td>
+<td><strong>1.1% better</strong></td>
+</tr>
+<tr>
+<td>DK1</td>
+<td>3 h</td>
+<td><strong>1.7% better</strong></td>
+<td><strong>1.4% better</strong></td>
+<td><strong>0.5% better</strong></td>
+<td>no difference</td>
+</tr>
+<tr>
+<td>DK2</td>
+<td>30 min</td>
+<td><strong>3.4% better</strong></td>
+<td><strong>3.0% better</strong></td>
+<td><strong>1.9% better</strong></td>
+<td><strong>1.4% better</strong></td>
+</tr>
+<tr>
+<td>DK2</td>
+<td>1 h</td>
+<td><strong>1.5% better</strong></td>
+<td><strong>1.4% better</strong></td>
+<td>0.4% better</td>
+<td>no difference</td>
+</tr>
+<tr>
+<td>DK2</td>
+<td>3 h</td>
+<td><strong>0.6% better</strong></td>
+<td>0.5% better</td>
+<td>0.2% better</td>
+<td>no difference</td>
+</tr>
+</tbody>
+</table>
+<p><em>Bold: the interval excludes zero. The audit's rules are refreshed daily on the last 28–120 days and conditioned
+on the last known regime; they were picked on the test months, as the project's own rules were. Against them,
+8–30% of the headline gain disappears, and DK2 3 h is no longer distinguishable from zero. The linear model
+(exact linear quantile regression on all 32 V3 inputs; post hoc, 16 Nov) is the strongest yardstick in every
+cell: against it 45–75% of the headline gain disappears, and DK2 1 h and 3 h are not distinguishable from zero.
+At 1 h and 3 h the remaining margin is of the order of the model's seed noise (±0.1–0.3%). Most of the skill is in
+the inputs, not in the non-linear model.</em></p>
+<p><img alt="V3 skill against three yardsticks" src="fig/hero_yardsticks.png" /></p>
+<p><em>V3's CRPS skill against three yardsticks per area and horizon, with 98.3% intervals (backtest, months reused, yardsticks chosen post hoc).</em></p>
+<ul>
+<li>Direction log loss is 0.6–3.2% better, and the interval excludes zero in 5 of 6 cells.</li>
+<li><strong>Weak spot: the extreme upper tail.</strong> The 99% quantile is 0–11% worse than the simple rules.</li>
+<li><strong>A boosted-tree model on the round-1 inputs does most of the work.</strong> A plain quantile-boosting model without
+  the three-part structure scores the same (within ±0.3%). The real-time inputs add only at 30 minutes, where
+  they are freshest.</li>
+<li><strong>Where the gain is.</strong> Mostly in quarters with large gaps (|gap| &gt; 100 EUR/MWh, 16% of quarters): V3 forecasts
+  the size of the risk better than the rules; it is only modestly better on the sign.</li>
+<li><strong>Not a claim.</strong> These months had already been used for round 1, so this is a selection-aware backtest.
+  The claim is tested only on new, live data.</li>
+</ul>
+<p><img alt="Backtest forecast fan on a typical and an extreme day" src="fig/hero_nowcast_days.png" /></p>
+<p><em>Two backtest days per area (1 h ahead), picked by a fixed rule: forecast bands, realised gaps and P(up / down). Backtest, months reused; not live.</em></p>
+<h2 id="what-did-not-help-on-top-of-v3">What did not help on top of V3</h2>
+<p><img alt="Tried" src="fig/n5_tried.png" /></p>
+<p><em>Round-2 model-only experiments on V3's fixed 32-feature set ("V4" in the stacking rows denotes the GRU sequence net). Neither alternative model families nor residual post-processing cleared noise; subsequent gains came from multi-variant averaging (V3E, ~+1%, audit finding) and new input data (mFRR activations in Round 3 below).</em></p>
+<ul>
+<li><strong>Sequence neural net.</strong> A GRU over the raw last hour of 1-minute aFRR and 5-minute wind, solar and flow
+  errors, plus V3's inputs; 3 seeds; Kaggle GPU. It came out 3.9% worse than V3 on average. Its 99% tail is
+  better than V3's.</li>
+<li><strong>Stacking forecasts</strong> (weights only from past months):</li>
+<li>50/50 averaging, past-month weights and a per-quarter switch did not help;</li>
+<li>quantile regression over seven models gave +0.3% on average, with an interval excluding zero in 2 of 6
+    cells. Mostly it repairs V3's tail.</li>
+<li><strong>Post-processing V3's residuals:</strong></li>
+<li>quantile recalibration, correction from V3's own recent errors, and a second model on its errors were all
+    worse (−0.4% to −2.2%);</li>
+<li>V3's errors at the 75-minute publication lag are almost independent (correlation 0.04), so little is left
+    to correct; month-to-month calibration shifts do not carry over.</li>
+<li><strong>Seven other model families</strong> (Markov regime, persistence distribution, an aFRR-volume route, Student-t
+  regression, nearest-neighbour analogues, quantile regression forest, NGBoost) were all worse than V3 in
+  every cell; the best, the quantile forest, by about 1%. NGBoost with a Student-t output failed numerically
+  (single forecasts with infinite tails), and with it the two pre-registered combiners that included it.
+  Without it (a post-hoc check), online weighting ends up mostly on V3 and its simpler sibling: +0.2%, within
+  noise.</li>
+<li><strong>Single-seed caveat.</strong> Each model was fitted with one random seed; V3 refitted with other seeds moves by
+  ±0.3%. Differences of that size above are not evidence.</li>
+<li><strong>Reading:</strong> nothing tried reached +2% over V3. But V3 is not at the ceiling: averaging V3 with its two
+  feature variants gains about 1% in every cell (found by the audit after the fact, so it is a candidate, not a
+  result). Large further gains need new information, not more model.</li>
+</ul>
+<h2 id="is-it-worth-money-v1-withdrawn-corrected-v2-running-live">Is it worth money? v1 withdrawn; corrected v2 running live</h2>
+<ul>
+<li><strong>Why v1 was withdrawn.</strong> An earlier calculation claimed V3 did not beat closing every wind error. The independent audit caught a BRP accounting error: only the forecast error visible at gate closure (<code>v̂</code>) can be closed intraday, while the unobserved residual (<code>v − v̂</code>) settles at the imbalance price under either decision and cancels out. Version 1 charged that residual only when the position was left open.</li>
+<li><strong>Corrected backtest (pre-registered v2 accounting, reused Mar–Oct 2026 months, 23,115 quarters/area, primary close-out fee <code>c = 0.23 EUR/MWh</code>):</strong></li>
+<li>Leaving <code>v̂</code> open when <code>V3</code> expects a gain earned <strong>3.83 EUR/MWh</strong> (90% CI 1.69–6.06) in DK1 and <strong>3.70 EUR/MWh</strong> (1.88–5.64) in DK2, against the best one-line rule <code>R_afrr</code> at <strong>3.27 EUR/MWh</strong> (1.34–5.24) in DK1 and <strong>1.56 EUR/MWh</strong> (−2.58–5.13) in DK2 (<code>R_last</code>: 2.81 / 0.19).</li>
+<li>The difference <code>V3 − best rule</code> (+0.56 [98.75% CI −1.73, 2.21] in DK1; +2.14 [−4.47, 5.63] in DK2) is within noise. At <code>c = 0</code>, V3 earns 3.70 / 3.31 vs <code>R_afrr</code> 2.24 in DK1. Roughly half of the value comes from the top 5 days (54% DK1, 48% DK2).</li>
+<li>Adding the mFRR activation feed (<code>F6a</code>) raises backtest value to <strong>5.54 / 5.78 EUR/MWh</strong> (DK1/DK2), though a one-line rule on the same mFRR feed (<code>R_eam</code>) captures most of that gain.</li>
+<li><strong>Proxy caveat.</strong> Because no open continuous-intraday price exists, the day-ahead price stands in for the intraday close-out price; for selective policies and policy differences, the bias this introduces has an unknown sign. No annual portfolio EUR figure is claimed.</li>
+<li><strong>Live v2.1 test (running since 16 Nov 2026).</strong> The corrected value study (v2/v2.1, comparing live <code>V3</code>, <code>V3E</code>, and <code>F6L</code> against <code>R_afrr</code>, <code>R_last</code>, <code>R_eam</code>, <code>close_always</code>, and <code>leave_always</code>) was frozen on 15 Nov 2026 and has run live since 16 Nov — first descriptive look <strong>18 Dec 2026</strong>, 90-day decision <strong>18 Feb 2027</strong>.</li>
+</ul>
+<h2 id="live-test-running">Live test (running)</h2>
+<ul>
+<li>V3 issues forecasts every 15 minutes beside shadow variants (<code>V3E</code>, <code>F6L</code>) and simple rules; scores are computed daily into an append-only ledger.</li>
+<li><strong>Sealed until fixed dates</strong>, so nothing is tuned on live results:</li>
+<li><strong>16 Dec 2026</strong> — Round 1 (<code>M1</code> direction skill, ≥ 28 days live);</li>
+<li><strong>18 Dec 2026</strong> — Round 2/3 descriptive 28-day checkpoint (<code>V3</code>, <code>V3E</code>, <code>F6L</code> vs rules and linear benchmark <code>C3</code>, plus value study v2.1);</li>
+<li><strong>27 Dec 2026</strong> — Running-quarter mFRR read forward test (28-day window);</li>
+<li><strong>18 Feb 2027</strong> — Primary 90-day decision (<code>V3</code>, <code>V3E</code>, <code>F6L</code>, and value study v2.1).</li>
+<li><strong>Minimum detectable effect</strong> (from the backtest bootstrap): 2.2–4.1% CRPS at 28 days, 1.2–2.3% at 90 days.
+  A true gain of 1–2% may need the full 90 days. Against the linear model the backtest margin at 1 h and 3 h
+  (0.2–0.7%) is below the 90-day detectable effect, so the live test will most likely <em>not</em> show a gain over it
+  in those cells; this is stated in advance.</li>
+</ul>
+<h2 id="round-3-reading-the-regime-from-mfrr-activations-backtest-then-live">Round 3: reading the regime from mFRR activations (backtest, then live)</h2>
+<ul>
+<li>Energinet publishes mFRR energy activations per quarter, usually within minutes of its start; history exists
+  from March 2025. Adding the activations of the previous quarter (always published by issue time) to V3:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>30 min</th>
+<th>1 h</th>
+<th>3 h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DK1</td>
+<td><strong>+3.8%</strong></td>
+<td><strong>+1.2%</strong></td>
+<td><strong>+0.4%</strong></td>
+</tr>
+<tr>
+<td>DK2</td>
+<td><strong>+2.4%</strong></td>
+<td><strong>+1.0%</strong></td>
+<td>+0.2%</td>
+</tr>
+</tbody>
+</table>
+<p><em>CRPS gain over V3, same reused months; bold: interval excludes zero.</em>
+- <strong>Live version.</strong> The backtest assumed the newest quarter is still unpublished at issue time in ~18% of cases,
+  and the activation prices arrive 30–45 minutes later. A version trained for that (no activation prices, the
+  newest quarter hidden in 18% of training rows) keeps +2.2% / +0.8% (DK1, 30 min / 1 h). It runs live since
+  15 Nov 2026 next to V3, under a protocol amendment frozen before its first forecast. <em>Correction 21 Nov:</em> the
+  live feed shows the newest quarter missing in only ~0.6% of issues; the 18% figure is not explained yet. The
+  live model is kept as frozen (it is only more cautious than needed).
+- <strong>Where the value is.</strong> For the wind close-out decision, a one-line rule on the same activation feed earns most
+  of what the model earns; the model's extra margin is within noise. The information is in the feed.
+- <strong>Reading the running quarter (measured live, 13–21 Nov 2026).</strong> The same feed shows the direction of the
+  <em>current</em> quarter's imbalance price before the price itself is published: at the start of the quarter in 45%
+  of quarters, 15 minutes in for 94% of quarters over 13–21 Nov (807 quarters; 93% over the 13–20 Nov window plotted below, 764 quarters), i.e. 30–45 minutes before publication. When the price does move away from
+  day-ahead, the direction read 15 minutes in was wrong in 0–0.5% of quarters (most mismatches are quarters
+  with an activation but no price move). This follows from Energinet's pricing rule (the imbalance price is set
+  by the dominating mFRR activation), so the finding is the <em>timing</em>, not a model. The activation prices arrive
+  together with the imbalance price, so the price <em>level</em> cannot be read early. A fixed rule for direction and
+  level is under a 28-day forward test frozen on 21 Nov (result after 27 Dec); its coverage is on the
+  <a href="https://julymarc.github.io/nordic-power-lab/status/">status page</a>. Caveats: 8 days of November; 10-minute polling; not a trading result — Nordic balance
+  rules discourage deliberate imbalances.</p>
+<p><img alt="Timing of the mFRR activation feed vs the imbalance price" src="fig/hero_running_quarter.png" /></p>
+<p><em>When each field first appears in the live feed, 13–20 Nov 2026 (quarters before 21 Nov only); timing only, no accuracy.</em></p>
+<h2 id="external-factors-screen-no-effect">External factors (screen, no effect)</h2>
+<ul>
+<li>Pre-registered factors tested as additions to V3's spike probability (|gap| &gt; 100 EUR/MWh): weather-model
+  disagreement, wind-forecast ramps, storms, neighbours' imbalance, lightning, holidays and DST, geomagnetic
+  storms (Kp) and World Cup matches. None improved the forecast in either area.</li>
+<li><strong>Outage messages (REMIT UMM, Nord Pool).</strong> Two further pre-registered factors from the same screen: a raw
+  unfiltered count of unplanned-unavailability messages in the 6 hours before the quarter (without area, MW magnitude,
+  or active event-window filtering), and a self-exciting (Hawkes) intensity fitted on training data only. Neither helped: the change in the spike
+  forecast was −0.02% [−0.45, 0.52] and +0.15% [−0.46, 0.80] in DK1, −0.02% [−0.15, 0.10] and −0.33%
+  [−0.82, −0.08] in DK2 (the last one slightly worse). Raw counts either reach the price through the activation
+  data the model already sees, or dilute genuine large outages with minor notices. For structured REMIT UMM
+  extraction (hybrid LLM + rules) and the daily grounded market brief, see <strong><a href="/nordic-power-lab/ai-umm-brief/">REMIT UMM Parser &amp; Verified Morning Brief</a></strong>. <em>Reported after Nord Pool confirmed
+  that aggregated results may be published (Dec 2026); no message text is reproduced. Source: Nord Pool REMIT UMM.</em></li>
+</ul>
+<h2 id="independent-audit-15-nov-2026">Independent audit (15 Nov 2026)</h2>
+<ul>
+<li>A second model (Claude Fable 5.2, high reasoning) re-checked the whole study from the data with its own code.</li>
+<li>Confirmed: V3's forecasts reproduce bit for bit; every input respects its stated lag; no leakage in V3.</li>
+<li>Changed here as a result: the stronger rule comparison, the price-lag figures, the history-vintage
+  statement, the "ceiling" reading, the seed caveat, and the withdrawn money section.</li>
+</ul>
+<p><em>Source: Energinet (Energi Data Service), CC BY 4.0; ENTSO-E Transparency Platform; Nord Pool REMIT UMM (aggregated metrics only; no raw messages redistributed).</em></p>
+</article>
+<footer>Rendered from the public source; the landing lives at <a href="/nordic-power-lab/">/nordic-power-lab/</a>.</footer>
+</body></html>
