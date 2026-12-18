@@ -115,9 +115,9 @@ steps first appeared on Danish cables (Nordic mFRR energy activation market, 4 M
 imbalance prices, 19 March). Its size is hard to state: on 18 Feb 2025 the HVDC ramp on the Nordic cables
 shortened from 20–30 to 10 minutes, and the measure depends on the ramp length (see Limitations). A summer 2023 vs
 2024 placebo moved +2.2 / +1.0 pp, so the share is not drifting down on its own.</p>
-<p><img alt="Timeline of the hour-boundary share with dated market events" src="fig/hero_timeline.png" /></p>
+<p><img alt="Timeline of the hour-boundary share with dated market events" src="/nordic-power-lab/fig/hero_timeline.png" /></p>
 <p><em>The hour-boundary share H per day (7-day mean), May 2024 – Sep 2026, with the dated market events; open markers are dated from the data only. The brief mid-May 2026 dip in DK1 reflects an outage on Viking Link (GB, outside SDAC, H ≈ 0.99; see Per cable below).</em></p>
-<p><img alt="Flow change by minute of the hour, 2024–2026" src="fig/hero_inside_hour.png" /></p>
+<p><img alt="Flow change by minute of the hour, 2024–2026" src="/nordic-power-lab/fig/hero_inside_hour.png" /></p>
 <p><em>Inside the hour: the steps at the full hour stayed about the same size, while quarter-hour ramp slots (:15/:20, :30/:35, :45/:50) grew by +56% in DK1 and +33% in DK2 (the +52% / +31% figures in the text pool all off-boundary 5-minute steps, including the flat :25 and :40 slots). Descriptive.</em></p>
 <h2 id="why-this-question">Why this question</h2>
 <p>Since 2025-10-01 SDAC trades day-ahead in 15-minute products. Nordic HVDC rules require each schedule change to
@@ -151,7 +151,7 @@ numbers (<a href="https://www.svk.se/en/about-us/news/news/procurement-of-automa
   follow-ups (T6–T13) use subsequent database copies.</li>
 </ul>
 <h2 id="results">Results</h2>
-<p><img alt="Monthly H" src="fig/f1_monthly_h.png" /></p>
+<p><img alt="Monthly H" src="/nordic-power-lab/fig/f1_monthly_h.png" /></p>
 <p><strong>Q2, primary.</strong> Both areas fall, with a step between September and October 2025 (DK1 0.54 → 0.45, DK2 0.43 → 0.36).
 Robustness: about the same with medians, without the top 1% of days, with week blocks, without any single cable, or
 without 6 days of frozen telemetry (2 in W25, 4 in W26; −10.6 / −7.7 pp). Shifting the window ±5 minutes keeps the sign but shrinks
@@ -159,7 +159,7 @@ the change to −8.4…−8.9 (DK1) and −5.7…−6.8 pp (DK2). Thermal produc
 <p><strong>The share fell because quarter-hour steps grew, not because hour steps shrank.</strong> Mean daily step mass at the
 hour boundary: DK1 27 772 → 27 505 MW (CI includes 0), DK2 −6%. Off-boundary mass: DK1 +52%, DK2 +31% (post-hoc, T4).
 Quarter-hour steps existed before (15-min intraday and imbalance since 2023–2025).</p>
-<p><img alt="Per cable" src="fig/f3_per_cable.png" /></p>
+<p><img alt="Per cable" src="/nordic-power-lab/fig/f3_per_cable.png" /></p>
 <p><strong>Per cable.</strong> Six of seven SDAC connections fell by 5.8–20.5 pp; Konti-Skan (DK1–Sweden) fell until it returned
 to hourly schedules during June 2026 (fully hourly from July; −4.7 pp over the window, CI includes 0). The Great Britain cable
 (Viking Link), outside SDAC, stayed at H ≈ 0.99 (−0.3 pp, CI includes 0), which argues against a dataset-wide processing change
@@ -168,7 +168,7 @@ The DK1–Sweden cable becomes hourly-like again from June/July 2026 (monthly sc
 day-ahead schedule is hourly again too (below), so this is a schedule change, not a sensor one; why the
 border went back to hourly is not established (the protocol lists Konti-Skan QPRE — Quarterly Polarity Reversal Elimination — as a candidate). It coincides
 with DK1's partial rebound in late summer.</p>
-<p><img alt="Schedules" src="fig/f8_schedules.png" /></p>
+<p><img alt="Schedules" src="/nordic-power-lab/fig/f8_schedules.png" /></p>
 <p><strong>Schedules, an independent source (post-hoc, T6).</strong> ENTSO-E day-ahead scheduled exchanges per border: the share of
 quarter-to-quarter schedule change that happens at the full hour is hourly until September 2025 (most borders are
 published at hourly resolution then, so this is by construction), and 0.25–0.60 on every SDAC border from October
@@ -176,7 +176,7 @@ published at hourly resolution then, so this is by construction), and 0.25–0.6
 day-ahead schedule changes explain 19–71% of the off-hour quarter-boundary flow changes, depending on the cable. A SCADA
 measurement change cannot produce this, so a measurement artefact is an unlikely explanation, although the
 pre-registered cap stays.</p>
-<p><img alt="Wind control" src="fig/f4_wind_control.png" /></p>
+<p><img alt="Wind control" src="/nordic-power-lab/fig/f4_wind_control.png" /></p>
 <p><strong>The wind control moved</strong>: −4.1 pp in DK1 and −3.9 pp in DK2, CI excluding 0. That triggers the pre-registered cap
 (and, as noted above, wind turned out not to be a valid control).
 Post-hoc splits (T2–T4) show the shift sits on days with at least one non-positive day-ahead price (hourly mean ≤ 0; days with only individual negative quarters fall in "other days"; DK1 41% → 33%),
@@ -189,17 +189,17 @@ inference, not a verified mechanism; the interconnector decline is the same on o
 week). The median within-hour price range is 7–22 EUR/MWh by month. Prices inside an hour show a strong saw-tooth on
 ramps: in the 17:00 hour the four DK1 quarters average −21, −6, +7, +20 EUR/MWh against the hourly mean (all
 seasons pooled), almost identical to Germany.</p>
-<p><img alt="Quarter shape" src="fig/f7_q1_quarter_shape.png" /></p>
+<p><img alt="Quarter shape" src="/nordic-power-lab/fig/f7_q1_quarter_shape.png" /></p>
 <p><strong>Q3, value of 15-min resolution for aggregate wind.</strong> If Danish wind had been scheduled at its hourly average
 instead of its realised 15-min profile, and settled the difference at the imbalance price, it would have earned
 0.22 EUR/MWh less in DK1 (CI 0.16–0.29) and 0.60 EUR/MWh less in DK2 (CI 0.47–0.73), May–Sep 2026. This is an upper
 bound (perfect foresight of the 15-min profile, price taker). The DK1 interval overlaps the pre-registered yardstick,
 Nord Pool's trading fees (0.055–0.23 EUR/MWh), so it is not distinguishable from immaterial; DK2 is above it.</p>
-<p><img alt="Q3" src="fig/f5_q3_cost.png" /></p>
+<p><img alt="Q3" src="/nordic-power-lab/fig/f5_q3_cost.png" /></p>
 <p><strong>Q4, context.</strong> Day-ahead prices were much higher and more volatile in W26 than in W25 (monthly means about
 100–140 vs 57–83 EUR/MWh), see the context figure below. Flows could respond to that too; the
 October 2025 timing argues against it as the main cause, but it is not ruled out.</p>
-<p><img alt="Context" src="fig/f6_q4_context.png" /></p>
+<p><img alt="Context" src="/nordic-power-lab/fig/f6_q4_context.png" /></p>
 <h2 id="follow-up-checks-after-the-audit-pre-registered-15-nov-2026">Follow-up checks after the audit (pre-registered, 15 Nov 2026)</h2>
 <ul>
 <li><strong>Measurement (T11).</strong> The 5-minute series used here equals the 1-minute PowerSystemRightNow value at the same

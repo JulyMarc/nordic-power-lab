@@ -228,7 +228,7 @@ on the last known regime; they were picked on the test months, as the project's 
 cell: against it 45–75% of the headline gain disappears, and DK2 1 h and 3 h are not distinguishable from zero.
 At 1 h and 3 h the remaining margin is of the order of the model's seed noise (±0.1–0.3%). Most of the skill is in
 the inputs, not in the non-linear model.</em></p>
-<p><img alt="V3 skill against three yardsticks" src="fig/hero_yardsticks.png" /></p>
+<p><img alt="V3 skill against three yardsticks" src="/nordic-power-lab/fig/hero_yardsticks.png" /></p>
 <p><em>V3's CRPS skill against three yardsticks per area and horizon, with 98.3% intervals (backtest, months reused, yardsticks chosen post hoc).</em></p>
 <ul>
 <li>Direction log loss is 0.6–3.2% better, and the interval excludes zero in 5 of 6 cells.</li>
@@ -241,10 +241,10 @@ the inputs, not in the non-linear model.</em></p>
 <li><strong>Not a claim.</strong> These months had already been used for round 1, so this is a selection-aware backtest.
   The claim is tested only on new, live data.</li>
 </ul>
-<p><img alt="Backtest forecast fan on a typical and an extreme day" src="fig/hero_nowcast_days.png" /></p>
+<p><img alt="Backtest forecast fan on a typical and an extreme day" src="/nordic-power-lab/fig/hero_nowcast_days.png" /></p>
 <p><em>Two backtest days per area (1 h ahead), picked by a fixed rule: forecast bands, realised gaps and P(up / down). Backtest, months reused; not live.</em></p>
 <h2 id="what-did-not-help-on-top-of-v3">What did not help on top of V3</h2>
-<p><img alt="Tried" src="fig/n5_tried.png" /></p>
+<p><img alt="Tried" src="/nordic-power-lab/fig/n5_tried.png" /></p>
 <p><em>Round-2 model-only experiments on V3's fixed 32-feature set ("V4" in the stacking rows denotes the GRU sequence net). Neither alternative model families nor residual post-processing cleared noise; subsequent gains came from multi-variant averaging (V3E, ~+1%, audit finding) and new input data (mFRR activations in Round 3 below).</em></p>
 <ul>
 <li><strong>Sequence neural net.</strong> A GRU over the raw last hour of 1-minute aFRR and 5-minute wind, solar and flow
@@ -342,7 +342,7 @@ the inputs, not in the non-linear model.</em></p>
   level is under a 28-day forward test frozen on 21 Nov (result after 27 Dec); its coverage is on the
   <a href="https://julymarc.github.io/nordic-power-lab/status/">status page</a>. Caveats: 8 days of November; 10-minute polling; not a trading result — Nordic balance
   rules discourage deliberate imbalances.</p>
-<p><img alt="Timing of the mFRR activation feed vs the imbalance price" src="fig/hero_running_quarter.png" /></p>
+<p><img alt="Timing of the mFRR activation feed vs the imbalance price" src="/nordic-power-lab/fig/hero_running_quarter.png" /></p>
 <p><em>When each field first appears in the live feed, 13–20 Nov 2026 (quarters before 21 Nov only); timing only, no accuracy.</em></p>
 <h2 id="external-factors-screen-no-effect">External factors (screen, no effect)</h2>
 <ul>
