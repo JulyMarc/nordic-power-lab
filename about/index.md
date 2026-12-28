@@ -26,14 +26,14 @@ Live 24/7 data platform, probabilistic 15-minute imbalance forecasting, and eval
 
 - **Cadence:** Energinet polled every 10 min; ENTSO-E hourly; forecasts issued every 15 min across DK1/DK2 (`30 min`, `1 h`, `3 h`); models refit and scored daily into an append-only ledger; verified morning brief generated daily; status page published every 30 min.
 - **Sealed evaluation dates** (no tuning on live scores before unsealing):
-  - **16 Dec 2026** — Round 1 (`M1` direction skill, ≥ 28 days live)
+  - **16 Dec 2026** — Round 1 (`M1` direction skill, 29 days live): **not passed**. Worse than the best simple rule in 3 of 4 cells, no advantage shown in the fourth
   - **18 Dec 2026** — Round 2/3 descriptive 28-day checkpoint (`V3`, `V3E`, `F6L` vs rules & linear benchmark `C3`, plus wind close-out value v2.1)
   - **27 Dec 2026** — Running-quarter mFRR read forward test (28-day window)
   - **18 Feb 2027** — Primary 90-day live decision (`V3`, `V3E`, `F6L`, value v2.1)
 
 ## Code
 
-This repository contains a clean, self-contained slice of the code (`src/`, `tests/`): the data platform (`datasets`, `eds`, `entsoe`, `store`, `checks`, `cli`), the live forecasting pipeline (`nowcast`, `nowcast_model`, `nowcast_features`, `nowcast_hurdle`, `nowcast_v3`, plus the shadow-model modules it imports from `studies/`), the status page (`status_page_v2`), the AI modules (`umm`, `umm_parse`, `brief`), 105 unit tests, a Dockerfile and the CI workflow. Not included: one-off research scripts and sealed scorers, operational scripts and configuration, the data store, the UMM labelling guide and gold set, and any raw REMIT UMM text.
+The code is in a private repository, available on request. It includes the data platform (`datasets`, `eds`, `entsoe`, `store`, `checks`, `cli`), the live forecasting pipeline (`nowcast`, `nowcast_model`, `nowcast_features`, `nowcast_hurdle`, `nowcast_v3`, plus the shadow-model modules it imports from `studies/`), the status page (`status_page_v2`), the AI modules (`umm`, `umm_parse`, `brief`), 105 unit tests, a Dockerfile and the CI workflow. Not included: one-off research scripts and sealed scorers, operational scripts and configuration, the data store, the UMM labelling guide and gold set, and any raw REMIT UMM text.
 
 ```
 pip install -e ".[dev,model,figures]"

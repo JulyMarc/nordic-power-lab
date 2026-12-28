@@ -136,13 +136,13 @@ details summary{cursor:pointer;color:var(--muted)}
 <ul>
 <li><strong>Cadence:</strong> Energinet polled every 10 min; ENTSO-E hourly; forecasts issued every 15 min across DK1/DK2 (<code>30 min</code>, <code>1 h</code>, <code>3 h</code>); models refit and scored daily into an append-only ledger; verified morning brief generated daily; status page published every 30 min.</li>
 <li><strong>Sealed evaluation dates</strong> (no tuning on live scores before unsealing):</li>
-<li><strong>16 Dec 2026</strong> — Round 1 (<code>M1</code> direction skill, ≥ 28 days live)</li>
+<li><strong>16 Dec 2026</strong> — Round 1 (<code>M1</code> direction skill, 29 days live): <strong>not passed</strong>. Worse than the best simple rule in 3 of 4 cells, no advantage shown in the fourth</li>
 <li><strong>18 Dec 2026</strong> — Round 2/3 descriptive 28-day checkpoint (<code>V3</code>, <code>V3E</code>, <code>F6L</code> vs rules &amp; linear benchmark <code>C3</code>, plus wind close-out value v2.1)</li>
 <li><strong>27 Dec 2026</strong> — Running-quarter mFRR read forward test (28-day window)</li>
 <li><strong>18 Feb 2027</strong> — Primary 90-day live decision (<code>V3</code>, <code>V3E</code>, <code>F6L</code>, value v2.1)</li>
 </ul>
 <h2 id="code">Code</h2>
-<p>This repository contains a clean, self-contained slice of the code (<code>src/</code>, <code>tests/</code>): the data platform (<code>datasets</code>, <code>eds</code>, <code>entsoe</code>, <code>store</code>, <code>checks</code>, <code>cli</code>), the live forecasting pipeline (<code>nowcast</code>, <code>nowcast_model</code>, <code>nowcast_features</code>, <code>nowcast_hurdle</code>, <code>nowcast_v3</code>, plus the shadow-model modules it imports from <code>studies/</code>), the status page (<code>status_page_v2</code>), the AI modules (<code>umm</code>, <code>umm_parse</code>, <code>brief</code>), 105 unit tests, a Dockerfile and the CI workflow. Not included: one-off research scripts and sealed scorers, operational scripts and configuration, the data store, the UMM labelling guide and gold set, and any raw REMIT UMM text.</p>
+<p>The code is in a private repository, available on request. It includes the data platform (<code>datasets</code>, <code>eds</code>, <code>entsoe</code>, <code>store</code>, <code>checks</code>, <code>cli</code>), the live forecasting pipeline (<code>nowcast</code>, <code>nowcast_model</code>, <code>nowcast_features</code>, <code>nowcast_hurdle</code>, <code>nowcast_v3</code>, plus the shadow-model modules it imports from <code>studies/</code>), the status page (<code>status_page_v2</code>), the AI modules (<code>umm</code>, <code>umm_parse</code>, <code>brief</code>), 105 unit tests, a Dockerfile and the CI workflow. Not included: one-off research scripts and sealed scorers, operational scripts and configuration, the data store, the UMM labelling guide and gold set, and any raw REMIT UMM text.</p>
 <pre><code>pip install -e &quot;.[dev,model,figures]&quot;
 ruff check src tests &amp;&amp; ruff format --check src tests &amp;&amp; pytest -q
 docker build -t nordic-power-lab . &amp;&amp; docker run --rm nordic-power-lab --help
